@@ -39,6 +39,19 @@ def cmd_features(*extra: str) -> int:
     return run(PY, "-m", "src.feature_store", *extra)
 
 
+def cmd_train(*extra: str) -> int:
+    """Stage 3: python tasks.py train [--walkforward | --live | --all]"""
+    return run(PY, "-m", "src.train", *extra)
+
+
+def cmd_mlflow_ui(*extra: str) -> int:
+    """Stage 3: open the MLflow UI on http://127.0.0.1:5000 (Ctrl+C to stop)."""
+    from src.tracking import tracking_uri
+    uri = tracking_uri(load_config())
+    print(f"MLflow UI: http://127.0.0.1:5000   (backend {uri})")
+    return run(PY, "-m", "mlflow", "ui", "--backend-store-uri", uri, "--port", "5000", *extra)
+
+
 def cmd_config(*_: str) -> int:
     cfg = load_config()
     rows = [
@@ -93,8 +106,8 @@ COMMANDS = {
     "config": cmd_config,
     "ingest": cmd_ingest,
     "features": cmd_features,
-    "train": not_built(3),
-    "mlflow-ui": not_built(3),
+    "train": cmd_train,
+    "mlflow-ui": cmd_mlflow_ui,
     "monitor": not_built(4),
     "replay": not_built(5),
     "score": not_built(6),

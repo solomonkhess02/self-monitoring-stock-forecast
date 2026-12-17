@@ -19,7 +19,7 @@ next-month return. Features = 11 technical features (ranked within each month) +
 | 0 | Typed config (pydantic), pinned environment, task runner, synthetic market for tests | done |
 | 1 | Ingestion, 7 named data-validation rules, content-addressed monthly snapshots (SHA-256) | done |
 | 2 | Point-in-time feature store + truncation test (proves no look-ahead) | done |
-| 3 | Training, MLflow tracking, model registry with champion/challenger aliases | in progress |
+| 3 | Training, MLflow tracking, model registry with champion/challenger aliases | done |
 | 4 | Monitoring: PSI/KS drift, prediction drift, rolling IC, alerts | planned |
 | 5 | Replay 2018-2026: never retrain vs yearly vs drift-triggered | planned |
 | 6 | Batch scoring CLI, FastAPI service, Dockerfile (optional), model card | planned |
@@ -38,6 +38,8 @@ py -3.11 -m venv .venv
 .venv\Scripts\python.exe tasks.py ingest                 # download (or reuse cache), validate, snapshot latest month
 .venv\Scripts\python.exe tasks.py ingest --all-months    # one snapshot per month-end from 2018
 .venv\Scripts\python.exe tasks.py features --backfill    # build the feature store + truncation check on real snapshots
+.venv\Scripts\python.exe tasks.py train --all            # yearly walk-forward + live round, register champion/challenger
+.venv\Scripts\python.exe tasks.py mlflow-ui              # MLflow UI on http://127.0.0.1:5000
 ```
 
 On Linux/macOS use `.venv/bin/python` instead. Docker is not required for anything.

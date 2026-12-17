@@ -184,3 +184,82 @@ snapshot t → wide daily tables → 17 features at month-end t → rank technic
 5. **Why store labels separately with `label_known_at`?**
    It makes the timing rule enforceable by the reader. Monitoring or retraining at month t cannot accidentally see a
    label that only becomes known at t+1.
+
+---
+
+## Stage 3 — Training, MLflow tracking and the model registry
+
+### What it does
+One **training round** at decision date t (Stage 5 calls the same function at every retrain):
+| Step | Data used | Purpose |
+|---|---|---|
+| 1. fit candidates | selection-fit months (≤ validation start − 2) | |
+| 2. score on validation | the 12 months ending at t−2 | **choose** the model (best mean rank IC) |
+| 3. refit all candidates | final fit = everything ≤ t−2 | the model actually used |
+| 4. score on test | the feature months from t to the next round | **report only**, never used to choose |
+| 5. log to MLflow | parent run + one child per model | lineage, metrics, model files |
+
+| File | Job |
+|---|---|
+| `src/splits.py` | month windows + `check_round()` (embargo, order, no unknown labels) |
+| `src/models.py` | ridge, lightgbm, xgboost, random_forest, momentum baseline (seed 42, fixed threads) |
+| `src/metrics.py` | rank IC per month, its mean, t-stat, hit rate; MAE |
+| `src/tracking.py` | MLflow on SQLite, git commit, `train_data_hash` |
+| `src/registry.py` | register versions, `@champion` / `@challenger` aliases, load by alias |
+| `src/train.py` | rounds, yearly walk-forward, live round, CLI |
+
+### Key ideas in plain words
+- **Three kinds of months.** *Train* teaches the model, *validation* picks the model, and *test* grades the pick.
+  If you pick using test months, the test score is no longer a fair grade: you have tuned to the exam.
+  A test proves it: scramble every test label, and the choice and validation scores stay identical.
+- **Embargo.** One month is dropped before validation and before the decision date, because the row
+  dated q has the return of month q+1 as its label while row q+1 has that same return inside `mom_1m`.
+- **Rank IC** = Spearman correlation(forecast, realised excess return) across stocks, per month.
+  `t-stat = mean / (std / √n_months)`; roughly |t| > 2 means "probably not luck".
+- **Experiment tracking = lineage.** Every run stores the code (git commit), config (`config_hash`), data
+  (`train_data_hash` = SHA-256 of the exact feature and label files, plus the source snapshot), parameters, metrics and the model file.
+  Any number in a report can be traced to what produced it.
+- **Registry + aliases.** Versions are immutable model files. An alias is a movable pointer:
+  `models:/stock_excess_return@champion`. Serving asks for the alias, so promotion means moving a
+  pointer, not redeploying code. In Stage 3 a new best only becomes `@challenger`; replacing the champion
+  needs the Stage 5 rule (beat it by a margin on recent months).
+- **Reproducibility details that bite.** sklearn's random forest adds tree outputs from parallel threads
+  in a random order, so we predict with one thread to get bit-identical results. MLflow 3's default
+  model format (skops) refuses numpy dtypes, so models are saved with cloudpickle. That is safe here because we
+  only load our own files, but pickle can run code, so never load untrusted pickles.
+
+### What the real run showed (out-of-sample test months 2018-01 → 2026-10, n = 106)
+| Forecast | mean rank IC | t-stat |
+|---|---|---|
+| ridge (always) | +0.0251 | +1.07 |
+| lightgbm (always) | −0.0023 | −0.12 |
+| xgboost (always) | −0.0265 | −1.37 |
+| random_forest (always) | +0.0001 | +0.01 |
+| momentum baseline | +0.0042 | +0.18 |
+| **selected by validation** | **+0.0047** | **+0.21** |
+
+**Plain verdict:** no forecast is statistically different from zero (all |t| < 2). Validation-based
+selection did **not** help. The model that won on validation often lost on the next year's test (for example,
+LightGBM won validation for 2023 at −0.039 and scored −0.061 on test). Monthly IC is very noisy (std ≈ 0.20–0.24),
+so 12 validation months are too few to separate models whose true ICs differ by about 0.02.
+The live round (2026-11-30) chose LightGBM with a validation IC of only +0.0067 (t = 0.10). It is the registered champion,
+and the registry notes say plainly that it barely beats the baseline (+0.0054). This weak signal is the honest starting point for
+the MLOps experiment: Stage 5 asks whether *when* you retrain matters, not whether the model is good.
+
+### Likely interview questions
+1. **Why a validation window *before* the test period instead of picking the best test score?**
+   Choosing on test leaks the test into the decision, and the reported score becomes optimistic. Validation
+   chooses; test only grades. We prove it with a scramble test on the test labels.
+2. **What do you log for every training run, and why?**
+   Params, metrics, the model file, and lineage: git commit, config hash, data hash, snapshot. Then any model can be
+   reproduced, compared or rolled back, and any result can be audited.
+3. **What is the difference between a model version and an alias?**
+   A version is an immutable registered model file. An alias (`@champion`) is a pointer you can move.
+   Serving resolves the alias at load time, so promotion and rollback need no code change.
+4. **Your selected model's out-of-sample IC is ~0. Is the pipeline broken?**
+   No. Monthly cross-sectional returns of ~100 large caps are extremely hard to predict, and the IC noise (std ≈ 0.2
+   per month) swamps small differences. The value of this project is the *process*: honest splits, lineage, monitoring and
+   controlled promotion. Reporting the weak result plainly is part of that.
+5. **How did you make training deterministic?**
+   Fixed seeds (42), fixed thread counts (LightGBM `deterministic=True`, num_threads 4), single-threaded
+   random-forest prediction, and pinned library versions. Tests assert bit-identical predictions on refits.
