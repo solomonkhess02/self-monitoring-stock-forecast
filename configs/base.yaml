@@ -1,0 +1,130 @@
+# ---------------------------------------------------------------------------
+# Every setting of the pipeline lives here. src/config.py checks it with pydantic:
+# an unknown key (typo) or an impossible value stops the program at start-up.
+# The SHA-256 hash of this validated config is logged with every MLflow run.
+# ---------------------------------------------------------------------------
+
+seed: 42
+
+data:
+  start: "2010-01-01"
+  end: null                  # null = up to the latest available date
+  refresh: false             # false = reuse cached files in data/raw/, never hit the internet
+  raw_dir: "data/raw"
+  snapshot_dir: "data/snapshots"
+  features_dir: "data/features"
+  benchmark: "SPY"
+  macro_lag_days: 1          # FRED values are usable 1 business day after their date
+  fred_series:               # FRED id -> our column name
+    DGS10: "dgs10"           # 10-year Treasury yield
+    T10Y2Y: "term_spread"    # 10y minus 2y yield
+    VIXCLS: "vix"            # CBOE volatility index
+    BAA10Y: "credit_spread"  # BAA corporate yield minus 10y Treasury
+  # Today's S&P 100 members (survivorship bias: see README limitations).
+  tickers: [
+    AAPL, ABBV, ABT, ACN, ADBE, AIG, AMD, AMGN, AMT, AMZN, AVGO, AXP, BA, BAC, BNY, BKNG,
+    BLK, BMY, BRK-B, C, CAT, CHTR, CL, CMCSA, COF, COP, COST, CRM, CSCO, CVS, CVX, DE,
+    DHR, DIS, DUK, EMR, FDX, GD, GE, GILD, GM, GOOG, GOOGL, GS, HD, HON, IBM, INTC, INTU,
+    ISRG, JNJ, JPM, KO, LIN, LLY, LMT, LOW, MA, MCD, MDLZ, MDT, MET, META, MMM, MO, MRK,
+    MS, MSFT, NEE, NFLX, NKE, NOW, NVDA, ORCL, PEP, PFE, PG, PLTR, PM, PYPL, QCOM, RTX,
+    SBUX, SCHW, SO, SPG, T, TGT, TMO, TMUS, TSLA, TXN, UBER, UNH, UNP, UPS, USB, V, VZ,
+    WFC, WMT, XOM,
+  ]
+
+data_checks:
+  max_gap_days: 5            # a stock missing more than 5 trading days in a row inside its history
+  stale_run_days: 5          # the same close 5+ days in a row looks like a frozen feed
+  min_stocks_per_date: 50    # fewer stocks than this on a month-end = broken universe
+  macro_ranges:              # sane [low, high] for each macro series (in percent / index points)
+    dgs10: [-1.0, 20.0]
+    term_spread: [-5.0, 5.0]
+    vix: [5.0, 100.0]
+    credit_spread: [0.0, 10.0]
+  # critical = stop the pipeline; warning = log it and continue
+  severity:
+    required_columns: critical
+    no_duplicates: critical
+    prices_positive: critical
+    no_long_gaps: warning
+    no_stale_prices: warning
+    macro_in_range: critical
+    enough_stocks: critical
+
+features:
+  days_per_month: 21
+  # Point-in-time eligibility: a stock enters the universe at month-end t only if it has
+  # at least this many months of prices UP TO t (12 = what 12-1 momentum needs).
+  min_history_months: 12
+  technical: [mom_1m, mom_3m, mom_6m, mom_12_1, vol_1m, vol_3m, max_drawdown_6m,
+              rsi_14, dist_from_200d_ma, beta_1y, volume_zscore_3m]
+  macro: [dgs10, dgs10_chg_3m, term_spread, vix, vix_chg_1m, credit_spread]
+
+splits:
+  horizon_months: 1          # predict month t -> t+1
+  embargo_months: 1          # gap between the last training label and the first validation/test month
+  validation_months: 12      # model selection window, always BEFORE the test period
+  min_train_months: 36       # need at least 3 years of labeled months to fit
+  window: expanding          # train always starts at the first month
+
+models:
+  candidates: [ridge, lightgbm, xgboost, random_forest]
+  baseline: momentum         # naive baseline: forecast = mom_12_1 rank
+  baseline_feature: mom_12_1
+  ridge:
+    alpha: 10.0
+  lightgbm:
+    num_boost_round: 300
+    learning_rate: 0.03
+    num_leaves: 15
+    min_data_in_leaf: 100
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 1
+    lambda_l2: 1.0
+    num_threads: 4           # fixed thread count = bit-identical reruns
+  xgboost:
+    n_estimators: 300
+    max_depth: 3
+    learning_rate: 0.03
+    subsample: 0.8
+    colsample_bytree: 0.8
+    n_jobs: 4
+  random_forest:
+    n_estimators: 200
+    max_depth: 6
+    min_samples_leaf: 100
+    n_jobs: 4
+
+monitoring:
+  psi_bins: 10
+  psi_moderate: 0.10         # PSI < 0.10 stable, 0.10-0.25 moderate, > 0.25 major
+  psi_major: 0.25
+  ks_alpha: 0.01             # KS p-value below this = distribution changed
+  ic_windows: [6, 12]        # rolling rank-IC windows in months (labels up to t-1 only)
+
+retrain:
+  schedule_months: 12        # policy B: retrain every 12 months
+  drift_min_features: 2      # policy C: fire if >= 2 features show MAJOR drift...
+  ic_window: 6               # ...or the rolling 6-month IC...
+  ic_threshold: 0.0          # ...is below 0...
+  ic_breach_months: 3        # ...for 3 months in a row
+  cooldown_months: 6         # policy C cannot retrain again within 6 months
+
+promotion:
+  eval_months: 12            # compare on the last 12 months whose labels are already known
+  min_ic_margin: 0.01        # challenger must beat champion's mean rank IC by this much
+
+replay:
+  first_month: "2018-01"
+  last_month: null           # null = latest month with a known label
+
+costs:
+  bps_per_side: 10           # 10 basis points on every buy and every sell
+  n_buckets: 10              # deciles for the long-short portfolio
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment: "stock-forecast"
+  registered_model: "stock_excess_return"
+  champion_alias: "champion"
+  challenger_alias: "challenger"

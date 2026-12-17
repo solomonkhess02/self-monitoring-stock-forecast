@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Data: large and regenerable; keep the folder structure only
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# MLflow tracking store and artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Model files (the model card is generated and kept)
+models/*
+!models/.gitkeep
+!models/MODEL_CARD.md
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

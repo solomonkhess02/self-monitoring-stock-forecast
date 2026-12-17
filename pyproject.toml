@@ -1,0 +1,9 @@
+# Only tool settings live here; dependencies are pinned in requirements.txt.
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "mlruns", "data"]
+
+[tool.ruff.lint]
+# E/F = pyflakes + pycodestyle errors, I = import order, B = common bugs, UP = modern syntax
+select = ["E", "F", "I", "B", "UP"]

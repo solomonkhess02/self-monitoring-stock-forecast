@@ -1,0 +1,186 @@
+# LEARNING.md — Self-Monitoring Stock Forecast Pipeline
+
+A running notebook: for each stage, what it does, the key ideas in plain words, and likely
+interview questions with short answers.
+
+---
+
+## Stage 0 — Setup
+
+### What it does
+| Piece | File | Job |
+|---|---|---|
+| Typed config | `configs/base.yaml` + `src/config.py` | One place for every setting, checked by pydantic at start-up |
+| Config fingerprint | `config_hash()` | SHA-256 of the validated settings; logged with every model run |
+| Pinned environment | `requirements.txt`, `.venv/` | Same package versions on every machine → same results |
+| Task runner | `tasks.py` | Same commands on Windows, Linux and CI: `python tasks.py test` |
+| Synthetic market | `src/synthetic.py` | Fake data in the real schema, so tests run offline in seconds |
+| Defect injector | `inject_defects()` | Breaks the data on purpose to prove each validation rule works |
+
+### Key ideas in plain words
+- **Config as code, validated.** A plain YAML dict accepts anything. A pydantic schema turns
+  a typo (`embargo_monts`) or an impossible value (PSI "moderate" above "major") into an
+  error *before* any work starts, instead of a silent default that corrupts a backtest.
+- **Cross-field rules.** Some mistakes only show when two settings meet. Example check:
+  `months(data.start → replay.first_month) ≥ 12 warm-up + 36 train + 12 validation + 2 × (embargo + horizon)`.
+- **Fingerprints for reproducibility.**
+  `config_hash = SHA-256( JSON of validated config, keys sorted )`.
+  Sorting keys means comments, spacing or key order in the YAML do not change the hash; only a real setting does.
+  Later stages log it next to the data snapshot hash and the git commit, so any number can be traced back to *exactly* what produced it.
+- **Pinned versions.** `pandas==2.2.3`, not `pandas>=2`. A library upgrade can change a default
+  (e.g. how ranks treat ties) and silently change results.
+- **Synthetic data for tests.** Unit tests must be fast, offline and deterministic. Real
+  market data is none of these. The fake market has the same file schema, a weak *planted*
+  signal (so a model can find something), an optional *regime shift* (so drift alarms can
+  fire) and *injectable defects* (so each data check can be shown to catch its problem).
+
+### Likely interview questions
+1. **Why validate the config with a schema instead of reading a dict?**
+   Fail fast. A typo or a bad value is caught at start-up with a clear message, not hours
+   later as a silent wrong default. The schema also documents every setting and its allowed range.
+2. **How do you make an ML experiment reproducible?**
+   Fix four things and record them: code (git commit), config (config hash), data (snapshot
+   hash), environment (pinned versions). Plus fixed random seeds and a fixed thread count for
+   tree libraries (parallel float sums can change with the thread count).
+3. **Why test on synthetic data rather than real data?**
+   Tests must be fast, offline and stable. With synthetic data you also *know the truth*: you
+   planted the signal, the drift and the defects, so you can check the pipeline finds them.
+   Real data is used for the actual experiment, not for unit tests.
+4. **Why a Python task runner instead of a Makefile?**
+   `make` is not standard on Windows. A small Python script runs the same commands on a
+   Windows laptop and on the Linux CI runner.
+5. **What goes in `.gitignore` for an ML project, and why?**
+   The virtual environment, raw/derived data, MLflow's database and artifacts, and model
+   binaries. They are large and can be regenerated. Git should hold code, config and docs; data is versioned
+   by our own snapshot hashes (Stage 1).
+
+---
+
+## Stage 1 — Data ingestion, validation and versioning
+
+### What it does
+```
+raw cache (data/raw) → long tables → cut at as_of t → 7 named checks → snapshot (objects + manifest)
+```
+| Piece | File | Job |
+|---|---|---|
+| Cache seeding / download | `src/ingest.py` | Copy cached files (read-only on the source) or download only what is missing |
+| Point-in-time cut | `cut_as_of()` | Keep prices dated ≤ t, and macro values whose *publication* date (obs + 1 business day) ≤ t |
+| Validation | `src/data_checks.py` | 7 named rules, each critical (stop) or warning (log and continue) |
+| Versioning | `src/snapshot.py` | Content-addressed objects + one manifest per month-end; tamper detection on load |
+
+### Key ideas in plain words
+- **Raw cache vs snapshot.** The raw cache is a landing zone that can change: a refresh
+  re-downloads, and Yahoo re-adjusts old prices after dividends. A snapshot never changes.
+  Every later stage reads snapshots only, so a result always points at fixed data.
+- **Point in time.** A snapshot at t must hold only what you could have known at t. Prices close at t, so they are
+  in. A FRED value *dated* t is published on t+1, so it is **not** in the snapshot at t.
+  That is why the 2026-11-30 snapshot's macro data ends on 2026-11-27 (the previous business day).
+- **Named rules with severities.** "Data bad" is useless at 3 a.m. "`prices_positive` FAILED:
+  T01 2015-11-26 close=-1.0" tells you exactly where to look. Critical failures stop the pipeline,
+  because training on broken data is worse than not training. Warnings are kept in the manifest.
+- **Content addressing** (the idea behind git, DVC and lakeFS). Each monthly partition is stored once, under a name equal to the SHA-256 of its data:
+  | Hash | Formula |
+  |---|---|
+  | partition | `SHA-256(rows sorted, fixed column order, raw values)` = the file name |
+  | snapshot | `content_hash = SHA-256(sorted lines "table|month|partition_hash")` |
+  It gives three things. **Dedup**: 107 monthly snapshots take 7.5 MB of objects instead of ~750 MB of full copies.
+  **Immutability**: a changed month gets a *new* object, so old snapshots still load exactly.
+  **Integrity**: on load every object is re-hashed, and an edited file no longer matches its name.
+- **Hash the data, not the file.** Parquet bytes can change with a library upgrade even when the
+  numbers do not. Hashing sorted raw values means only a real data change changes the hash.
+
+### What the real run showed
+- 107 files copied from the earlier project (102 stocks + SPY + 4 FRED series).
+- 2026-11-30 snapshot: 429,292 price rows and 17,967 macro rows in 418 partitions. Rerunning gives the same `content_hash`
+  and writes 0 new objects.
+- 6/7 rules pass. `no_stale_prices` **warns**: CHTR closed at 29.70 for 5 days from 2010-02-18,
+  just after Charter left bankruptcy and traded thinly. This is a real finding, not a planted one.
+- Because the checks cover the full history up to t, that 2010 warning appears in every snapshot.
+
+### Likely interview questions
+1. **Why version data at all, if you have the code in git?**
+   The same code on different data gives different models. To reproduce or debug a model you need
+   the exact data it saw. Price history even changes after the fact (dividend re-adjustments), so
+   "re-download it" does not reproduce the past.
+2. **How does your snapshot hash stay stable?**
+   It hashes the *data*, not the file: rows sorted, columns in a fixed order, values as raw bytes,
+   one canonical NaN. Same input gives the same hash whatever the row order or parquet version. One changed price
+   gives a new hash (both are tested).
+3. **What is point-in-time correctness and where can it break?**
+   Using only what was known at the decision time. Classic breaks are macro data used on its
+   observation date instead of its publication date, revised data, and survivorship (today's index members).
+   We handle the first in `cut_as_of`. Survivorship is a known limitation.
+4. **Critical vs warning: how do you decide?**
+   Critical means the data is *wrong*, and using it gives wrong numbers (negative price, duplicate rows,
+   missing benchmark). Warning means the data is *suspicious* but may be real (5 identical closes on a
+   thin trading day). Stopping on every oddity causes alert fatigue and missed runs.
+5. **Why not just store a full copy per month?**
+   It would be ~750 MB of almost-identical files. Content addressing stores each unchanged month once,
+   keeps old snapshots reproducible after a refresh, and detects corruption for free.
+
+---
+
+## Stage 2 — Point-in-time feature store
+
+### What it does
+```
+snapshot t → wide daily tables → 17 features at month-end t → rank technicals → features/<t>.parquet
+                               → label for t-1 (now known)                    → labels/<t-1>.parquet
+```
+| Piece | File | Job |
+|---|---|---|
+| Wide tables | `src/dataset.py` | Prices on the SPY calendar (gaps ≤ 5 days forward-filled), macro lagged 1 business day + forward-filled |
+| Features | `src/features.py` | 11 technical (ranked to [-0.5, 0.5]) + 6 macro (raw units) + readable `raw_*` copies + provenance dates |
+| Labels | `src/labels.py` | next-month return minus SPY's, with `label_known_at` = month-end t+1 |
+| Store | `src/feature_store.py` | one parquet per month, `index.csv` with hashes, three modes: backfill, live, verify |
+
+### Key ideas in plain words
+- **Feature store.** A shelf of ready-made model inputs, one file per month, each row stamped with
+  `as_of` (the forecast date), `macro_asof` (newest FRED date used) and the snapshot it came from.
+  Training (Stage 3), monitoring (Stage 4) and serving (Stage 6) all read the *same* files, so
+  the model is never trained on one definition and served another ("training/serving skew").
+- **Point in time = only backward-looking operations.** `rolling`, `shift(+k)`, `ewm`, forward-fill
+  and the 1-day macro lag all look back. The only forward look is the *label*, and it is stored apart.
+- **Truncation test.**
+  `features(all data)[t] == features(data with every row after t deleted)[t]`, **exactly**.
+  If any feature used the future, deleting the future would change it. A *canary* test does the opposite: change data **at**
+  t and the features must move, which proves the comparison is not empty.
+- **Leakage can hide in the universe, not only in features.** The old project kept a stock if its
+  *whole* history was ≥ 24 months, and that history runs to 2026. The new rule is point in time:
+  `in universe at t ⇔ price at t AND first price ≤ t − 12 months`.
+  PLTR (listed 2020-09-30) enters on 2021-09-30.
+- **Labels apart from features.** The label for t only exists at t+1. Readers call
+  `read_labels(known_by=t)`, which can only return labels with `label_known_at ≤ t` (months up to t−1).
+- **Fast backfill, strict verification.** All 191 months are built in one pass from the latest snapshot (14 s).
+  Then 12 sample months are rebuilt from *their own* snapshot, and all 24 files are bit-identical. That is
+  the truncation test on real data, and it justifies the shortcut.
+- **`feature_version`** = SHA-256 of the feature code and its settings. If a definition changes, the
+  index shows which stored months were built with the old one.
+
+### What the real run showed
+- 191 feature months (2011-01 → 2026-11), 190 label months (to 2026-10), 19,067 rows, 94–102 stocks per month, 0 missing values.
+- Label (excess return vs SPY): mean +0.0027, std 0.0698, 10th/90th percentile −0.072 / +0.078.
+  Monthly stock-specific moves of about ±7% are large compared with any signal we can expect to find.
+- Truncation check on real snapshots: 24/24 files identical, max abs difference 0.0.
+
+### Likely interview questions
+1. **What is a point-in-time feature store and why do you need one?**
+   It stores each feature as it was knowable on each date, with the as-of date on every row. Without it, backtests
+   silently use revised or future data and look better than live trading ever will. It also keeps training and serving on
+   one definition.
+2. **How do you *prove* there is no look-ahead?**
+   Truncation test: delete all data after t, rebuild t, and require exact equality. Add a canary (changing data at t
+   *does* change features) so the test cannot pass vacuously. We ran it on synthetic data in CI and on 12 real
+   snapshots.
+3. **Give an example of subtle leakage you found.**
+   Universe selection by total history length uses future knowledge (a stock "will survive 2 more years").
+   We replaced it with seasoning measured at t. Another is macro data used on its observation date instead of its
+   publication date, so FRED values are lagged one business day.
+4. **Why rank the technical features but not the macro ones?**
+   Ranks within a month are stable across regimes and robust to outliers. Macro values are identical
+   for every stock on a date, so ranking them would make them all 0. Kept raw, they tell a tree model which
+   regime it is in.
+5. **Why store labels separately with `label_known_at`?**
+   It makes the timing rule enforceable by the reader. Monitoring or retraining at month t cannot accidentally see a
+   label that only becomes known at t+1.
