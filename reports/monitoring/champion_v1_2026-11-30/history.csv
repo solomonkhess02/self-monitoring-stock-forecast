@@ -1,0 +1,2 @@
+date,months_live,n_stocks,n_macro_major,macro_major,n_raw_major,raw_major,max_raw_psi,pred_psi,pred_band,pred_ks_p,pred_std,ref_pred_std,n_ic_months,ic_last,ic_last_month,ic_6,ic_6_tstat,ic_12,ic_12_tstat,dq_status,dq_failed,drift_trigger,ic_breach,ic_streak,ic_trigger,retrain_signal
+2026-11-30,0,102,3,"dgs10,term_spread,credit_spread",6,"raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m",1.69427,5.31659,major,9.94802e-50,0.00842268,0.0279762,0,,,,,,,warn,snapshot_status,True,False,0,False,True

@@ -263,3 +263,78 @@ the MLOps experiment: Stage 5 asks whether *when* you retrain matters, not wheth
 5. **How did you make training deterministic?**
    Fixed seeds (42), fixed thread counts (LightGBM `deterministic=True`, num_threads 4), single-threaded
    random-forest prediction, and pinned library versions. Tests assert bit-identical predictions on refits.
+
+---
+
+## Stage 4 — Monitoring: drift, accuracy, data quality, alerts
+
+### What it does
+For a deployed model, at each month-end t, using **only what is known at t**:
+| Question | Check | Feeds |
+|---|---|---|
+| Did the model's inputs move? | 6 macro inputs: KS test, last 12 month-ends vs the training months | **drift trigger** (≥ 2 major) |
+| Did the market look different? | 11 raw technicals (`raw_*`): PSI + KS, month t's ~100 stocks vs all training rows | info alerts (context) |
+| Did the forecasts move? | PSI + KS of month t's forecasts vs forecasts on the last 12 training months | warning alerts |
+| Is the model still right? | rolling rank IC over 6 / 12 live months whose labels are known at t | **IC trigger** (IC6 < 0 for 3 months in a row) |
+| Is the data healthy? | 6 named rules: features present, feature_version match, ≥ 50 stocks, NaN share, macro freshness, snapshot status | critical = do not score |
+
+| File | Job |
+|---|---|
+| `src/drift.py` | PSI, KS, the macro rule, bands |
+| `src/monitor.py` | reference, one month (`monitor_month`), many months, signals, alerts, files, chart, MLflow run, CLI |
+
+Outputs go to `reports/monitoring/<model>/`: `history.csv` (one row per month), `drift_detail.csv`, `data_quality.csv`,
+`alerts.csv`, `meta.json` and `monitor.png`. There is also an MLflow run (`kind=monitor`) whose per-month metrics use the month as the step.
+
+### Key ideas in plain words
+- **PSI** = Σ (now% − then%) · ln(now% / then%) over 10 bins cut at the training deciles. Below 0.10 is stable; above 0.25 is major.
+- **PSI needs a big sample.** Two samples from the *same* distribution still give PSI ≈ (bins − 1) / n. With 100 stocks
+  that is ≈ 0.09, which is fine. With 12 monthly macro values it is ≈ 0.75, which would be "major" every month for no reason. So the macro inputs use
+  the **KS test** instead. A test (`test_psi_noise_floor_depends_on_sample_size`) shows this.
+- **Ranked inputs cannot drift.** Each month the 11 technical inputs are ranks spread evenly from −0.5 to +0.5.
+  This makes the model robust to scale changes, but it also means a "feature drift" alarm on them would be meaningless. We watch
+  the raw values as *context*, and let accuracy (IC) catch the case where the rank → return relationship itself changes
+  (concept drift).
+- **No leakage in the IC.** The label for feature month m is known at month-end m+1. At t the monitor reads only
+  `label_known_at ≤ t`. A test fills every unknown label and every future feature with garbage and checks the row for t is
+  bit-identical. A control test flips the label of month t−1, which *is* known, and checks that the IC changes. Spot check on real data:
+  IC6 recomputed independently with `scipy.stats.spearmanr` matches `history.csv` exactly at 2020-04, 2023-06 and 2026-11.
+- **Signals, not decisions.** The monitor only says "a retrain is suggested". Stage 5 applies the schedule, the
+  cooldown, and the champion-vs-challenger promotion rule.
+
+### What the real run showed (2018-01-31 LightGBM, never retrained, 107 months 2018-01 → 2026-11)
+| | months |
+|---|---|
+| IC trigger (IC6 < 0 for 3 months running) | 39 (first 2018-11) |
+| **drift trigger (≥ 2 macro inputs major)** | **107 of 107** (first 2018-01, the very first month) |
+| forecast PSI > 0.25 | 37 (month-1 baseline 0.114, median 0.172) |
+| data-quality warnings | 107 (every snapshot carries the known CHTR stale-price warning from Stage 1) |
+
+Months each macro input was major: term_spread 99, credit_spread 94, dgs10 87, vix 43, dgs10_chg_3m 20, vix_chg_1m 0.
+
+**Plain verdict:** the macro drift trigger as designed is **not informative**. It fires every month, including for
+the champion trained only 2 months earlier (3 of 6 macro inputs major at 2026-11-30). The reason is that rates, the term spread and the
+credit spread are *levels* that wander for years (non-stationary). A 12-month slice of a wandering series almost never looks
+like a 7- or 15-year pool, and KS is over-confident on autocorrelated data. On the synthetic market, whose macro series
+mean-revert quickly, the same rule is silent before the planted shift and fires after it, so the code works but the rule
+does not suit real macro levels. The IC trigger is the more useful signal here. The data-quality warning repeats every month,
+which is a small example of **alert fatigue**: a known, accepted warning should be acknowledged and suppressed, not re-sent.
+Thresholds were **not** tuned after seeing these results. Changing the rule is a decision for Stage 5.
+
+### Likely interview questions
+1. **What is the difference between data drift and concept drift, and how do you detect each?**
+   Data (covariate) drift: the inputs' distribution moves (PSI/KS against the training data). Concept drift: the input → target
+   relationship changes. It is invisible in the inputs and shows up as falling accuracy, so you track rolling IC using only labels that are already known.
+2. **Why not compute PSI on every feature?**
+   PSI is biased upward in small samples (≈ (bins − 1) / n with no drift), so for one-value-per-month series it cries wolf. And
+   on rank-transformed features it is zero by construction. Pick the test to suit the sample size and the transformation.
+3. **How do you make sure monitoring doesn't leak future labels?**
+   Every label carries `label_known_at`. The monitor filters `≤ t`, and a test injects garbage into everything not yet known and
+   asserts the output is identical. A control test proves the test would catch it.
+4. **Your drift trigger fired every month. What would you do?**
+   Treat it as a broken alert. Find the cause (non-stationary macro levels, autocorrelation) and fix the *statistic* rather than the
+   threshold. Options: test changes instead of levels, compare against a recent window, use a z-score band, or let accuracy
+   decay drive retraining. Then validate the new rule out of sample, never on the same period it was tuned on.
+5. **What happens when a data-quality check fails?**
+   Warning: log it and alert, and still score. Critical (wrong feature version, too few stocks, missing file): the month is not
+   scored and the previous forecasts stand. A model must never silently score features built by a different definition.

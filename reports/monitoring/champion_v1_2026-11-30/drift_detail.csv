@@ -1,0 +1,19 @@
+date,layer,feature,psi,band,ks_stat,ks_p,ks_changed,z,ref_mean,cur_mean
+2026-11-30,macro input,dgs10,,major,0.814815,1.86801e-08,True,1.75025,2.65788,4.54917
+2026-11-30,macro input,dgs10_chg_3m,,stable,0.402116,0.0372376,False,0.483748,0.0307937,0.229167
+2026-11-30,macro input,term_spread,,major,0.502646,0.00375026,True,-0.446636,0.855185,0.466667
+2026-11-30,macro input,vix,,stable,0.285714,0.261828,False,0.0531815,18.0899,18.4308
+2026-11-30,macro input,vix_chg_1m,,stable,0.222222,0.559911,False,0.141589,-0.0197354,0.750833
+2026-11-30,macro input,credit_spread,,major,0.804233,3.44602e-08,True,-1.24596,2.29524,1.61833
+2026-11-30,raw context,raw_mom_1m,0.115686,moderate,0.126826,0.0709753,False,,0.0143978,-0.00966899
+2026-11-30,raw context,raw_mom_3m,0.184269,moderate,0.138747,0.0370079,False,,0.0440778,-0.00565083
+2026-11-30,raw context,raw_mom_6m,0.189178,moderate,0.115289,0.126047,False,,0.0901152,0.0507335
+2026-11-30,raw context,raw_mom_12_1,0.0676226,stable,0.0735198,0.619188,False,,0.174085,0.142344
+2026-11-30,raw context,raw_vol_1m,1.55482,major,0.444749,9.95944e-19,True,,0.253755,0.391543
+2026-11-30,raw context,raw_vol_3m,1.19147,major,0.325492,5.00084e-10,True,,0.262351,0.331281
+2026-11-30,raw context,raw_max_drawdown_6m,0.306191,major,0.254589,2.93722e-06,True,,-0.160016,-0.206046
+2026-11-30,raw context,raw_rsi_14,0.298734,major,0.141084,0.0323483,False,,52.9588,52.0034
+2026-11-30,raw context,raw_dist_from_200d_ma,0.126555,moderate,0.091741,0.342128,False,,0.0593047,0.0309648
+2026-11-30,raw context,raw_beta_1y,1.69427,major,0.415465,2.67104e-16,True,,0.963132,0.602437
+2026-11-30,raw context,raw_volume_zscore_3m,0.326843,major,0.233487,2.51737e-05,True,,-0.0128016,0.176844
+2026-11-30,forecast,pred,5.31659,major,0.723039,9.94802e-50,True,,0.000966265,0.0238108

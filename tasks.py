@@ -44,6 +44,11 @@ def cmd_train(*extra: str) -> int:
     return run(PY, "-m", "src.train", *extra)
 
 
+def cmd_monitor(*extra: str) -> int:
+    """Stage 4: python tasks.py monitor [--decision YYYY-MM-DD [--through YYYY-MM-DD] | --alias champion]"""
+    return run(PY, "-m", "src.monitor", *extra)
+
+
 def cmd_mlflow_ui(*extra: str) -> int:
     """Stage 3: open the MLflow UI on http://127.0.0.1:5000 (Ctrl+C to stop)."""
     from src.tracking import tracking_uri
@@ -72,7 +77,8 @@ def cmd_config(*_: str) -> int:
                    f"({cfg.models.baseline_feature})"),
         ("monitoring", f"PSI bins {cfg.monitoring.psi_bins}, bands {cfg.monitoring.psi_moderate}/"
                        f"{cfg.monitoring.psi_major}, KS alpha {cfg.monitoring.ks_alpha}, "
-                       f"IC windows {cfg.monitoring.ic_windows}"),
+                       f"IC windows {cfg.monitoring.ic_windows}, macro window "
+                       f"{cfg.monitoring.macro_window_months}m"),
         ("retrain", f"B every {cfg.retrain.schedule_months}m; C if >= {cfg.retrain.drift_min_features} "
                     f"major-drift features or IC{cfg.retrain.ic_window} < {cfg.retrain.ic_threshold} "
                     f"for {cfg.retrain.ic_breach_months}m; cooldown {cfg.retrain.cooldown_months}m"),
@@ -108,7 +114,7 @@ COMMANDS = {
     "features": cmd_features,
     "train": cmd_train,
     "mlflow-ui": cmd_mlflow_ui,
-    "monitor": not_built(4),
+    "monitor": cmd_monitor,
     "replay": not_built(5),
     "score": not_built(6),
     "serve": not_built(6),

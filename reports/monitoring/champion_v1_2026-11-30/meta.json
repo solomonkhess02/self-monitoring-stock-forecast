@@ -1,0 +1,14 @@
+{
+ "model": "lightgbm v1 @champion (trained 2026-11-30)",
+ "model_type": "lightgbm",
+ "decision_date": "2026-11-30",
+ "train_window": "2011-01-31..2026-09-30",
+ "reference_months": 189,
+ "feature_version": "15d9d007bfadf975ce8fca5b595bf01fe238b5202a649d6b291db930d78d0fcf",
+ "config_hash": "11b2176a377545d4fd91880c998f3f6789fce34351964d061035a928ca2b86ab",
+ "registered_model": "stock_excess_return",
+ "version": "1",
+ "alias": "champion",
+ "source_run_id": "92e072e1ed314319a85229e6726d91e8",
+ "months": "2026-11-30..2026-11-30"
+}

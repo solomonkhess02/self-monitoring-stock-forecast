@@ -159,6 +159,10 @@ class MonitoringConfig(Strict):
     psi_major: float = Field(gt=0)
     ks_alpha: float = Field(gt=0, lt=1)
     ic_windows: list[int] = Field(min_length=1)
+    macro_window_months: int = Field(ge=2)
+    max_missing_increase: float = Field(ge=0, le=1)
+    pred_ref_months: int = Field(ge=1)
+    macro_stale_bdays: int = Field(ge=0)
 
     @model_validator(mode="after")
     def _bands_ordered(self) -> MonitoringConfig:
