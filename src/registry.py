@@ -4,11 +4,10 @@
         version 1  <- @champion   the model the pipeline serves (Stage 6 loads it BY ALIAS)
         version 2  <- @challenger the best alternative, waiting to prove itself
 
-Alias rule in Stage 3 (live training):
+Alias rule in live training:
     no champion yet  -> best by validation = @champion, runner-up = @challenger
-    champion exists  -> new best = @challenger; the champion is NOT replaced here.
-                        Replacing it ("promotion") needs the Stage 5 rule: beat the champion
-                        by a margin on recent months only.
+    champion exists  -> new best = @challenger, tagged with the promotion rule's verdict against the
+                        champion. The champion is NOT replaced here: see src/promotion.py.
 Serving code asks for "models:/stock_excess_return@champion", so moving the alias to another
 version changes what is served without any code change or redeploy.
 """
@@ -40,12 +39,26 @@ def register(cfg: Config, model_uri: str, tags: dict) -> str:
     return str(mv.version)
 
 
+def get_version(cfg: Config, version: str):
+    """A ModelVersion by number, or None if it does not exist."""
+    from mlflow.exceptions import MlflowException
+    try:
+        return _client().get_model_version(cfg.mlflow.registered_model, str(version))
+    except MlflowException:
+        return None
+
+
+def set_version_tags(cfg: Config, version: str, tags: dict) -> None:
+    for k, v in tags.items():
+        _client().set_model_version_tag(cfg.mlflow.registered_model, str(version), k, str(v))
+
+
 def set_alias(cfg: Config, alias: str, version: str) -> None:
     _client().set_registered_model_alias(cfg.mlflow.registered_model, alias, version)
 
 
-def register_live_round(cfg: Config, res) -> dict:
-    """Apply the Stage 3 alias rule to a live training round. Returns {alias: version}."""
+def register_live_round(cfg: Config, res, feats: pd.DataFrame, labels: pd.DataFrame) -> dict:
+    """Apply the alias rule to a live training round. Returns {alias: version}."""
     name = cfg.mlflow.registered_model
     champ = get_alias_version(cfg, cfg.mlflow.champion_alias)
     out = {}
@@ -54,7 +67,12 @@ def register_live_round(cfg: Config, res) -> dict:
         out[cfg.mlflow.challenger_alias] = register(cfg, res.model_uris[res.runner_up],
                                                     res.version_tags(res.runner_up))
     else:
-        out[cfg.mlflow.challenger_alias] = register(cfg, res.model_uris[res.selected], res.version_tags(res.selected))
+        from src.monitor import load_alias
+        from src.promotion import promotion_decision, verdict_tags
+        known = labels[labels["label_known_at"] <= res.split.decision_date]
+        dec = promotion_decision(load_alias(cfg, cfg.mlflow.champion_alias), res, feats, known, cfg)
+        out[cfg.mlflow.challenger_alias] = register(
+            cfg, res.model_uris[res.selected], {**res.version_tags(res.selected), **verdict_tags(dec, champ.version)})
     for alias, version in out.items():
         set_alias(cfg, alias, version)
     _client().update_registered_model(

@@ -15,6 +15,9 @@ mlruns/
 mlartifacts/
 mlflow.db
 
+# Scratch bundle made by scripts/make_demo_bundle.py
+demo_bundle/
+
 # Model files (the model card is generated and kept)
 models/*
 !models/.gitkeep

@@ -22,7 +22,7 @@ def run(*args: str) -> int:
 
 
 def cmd_lint(*extra: str) -> int:
-    return run(PY, "-m", "ruff", "check", "src", "tests", "tasks.py", *extra)
+    return run(PY, "-m", "ruff", "check", "src", "tests", "scripts", "tasks.py", *extra)
 
 
 def cmd_test(*extra: str) -> int:
@@ -52,6 +52,31 @@ def cmd_monitor(*extra: str) -> int:
 def cmd_replay(*extra: str) -> int:
     """Stage 5: python tasks.py replay [--through YYYY-MM-DD] [--no-mlflow]"""
     return run(PY, "-m", "src.replay", *extra)
+
+
+def cmd_score(*extra: str) -> int:
+    """Stage 6: python tasks.py score [--date YYYY-MM-DD] [--force]"""
+    return run(PY, "-m", "src.score", *extra)
+
+
+def cmd_serve(*extra: str) -> int:
+    """Stage 6: the forecast API on http://127.0.0.1:8000 (Ctrl+C to stop)."""
+    return run(PY, "-m", "src.api", *extra)
+
+
+def cmd_promote(*extra: str) -> int:
+    """Stage 6: python tasks.py promote [--yes] [--version N]   (shows the verdict; --yes moves the alias)"""
+    return run(PY, "-m", "src.promotion", *extra)
+
+
+def cmd_export(*extra: str) -> int:
+    """Stage 6: write the champion to models/bundle/ for Docker."""
+    return run(PY, "-m", "src.export", *extra)
+
+
+def cmd_model_card(*extra: str) -> int:
+    """Stage 6: generate models/MODEL_CARD.md from the registry."""
+    return run(PY, "-m", "src.model_card", *extra)
 
 
 def cmd_mlflow_ui(*extra: str) -> int:
@@ -121,8 +146,11 @@ COMMANDS = {
     "mlflow-ui": cmd_mlflow_ui,
     "monitor": cmd_monitor,
     "replay": cmd_replay,
-    "score": not_built(6),
-    "serve": not_built(6),
+    "score": cmd_score,
+    "serve": cmd_serve,
+    "promote": cmd_promote,
+    "export": cmd_export,
+    "model-card": cmd_model_card,
     "report": not_built(7),
 }
 

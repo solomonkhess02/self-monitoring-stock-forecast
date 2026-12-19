@@ -350,20 +350,29 @@ def from_round(res, which: str | None = None) -> Deployed:
                     res.lineage["feature_version"], {"round_run_id": res.run_id or ""})
 
 
+def from_tags(t: dict, version: str, alias: str, registered_model: str, model) -> Deployed:
+    """A Deployed from a registry version's tags (also used by the serving bundle)."""
+    a, b = _window(t["train_window"])
+    return Deployed(f"{t['model_type']} v{version} @{alias} (trained {t['decision_date']})",
+                    f"{alias}_v{version}_{t['decision_date']}", model, t["model_type"],
+                    pd.Timestamp(t["decision_date"]), a, b, t["feature_version"],
+                    {"registered_model": registered_model, "version": str(version), "alias": alias,
+                     "source_run_id": t.get("source_run_id", "")})
+
+
 def load_alias(cfg: Config, alias: str) -> Deployed:
-    from src.registry import get_alias_version, load_by_alias
+    """The model behind an alias. The version is looked up once, so tags and model always match."""
+    import mlflow.sklearn
+
+    from src.registry import get_alias_version
     from src.tracking import setup_mlflow
     setup_mlflow(cfg)
     mv = get_alias_version(cfg, alias)
     if mv is None:
         raise LookupError(f"no @{alias} in {cfg.mlflow.registered_model}; run `python tasks.py train --live`")
-    t = mv.tags
-    a, b = _window(t["train_window"])
-    return Deployed(f"{t['model_type']} v{mv.version} @{alias} (trained {t['decision_date']})",
-                    f"{alias}_v{mv.version}_{t['decision_date']}", load_by_alias(cfg, alias), t["model_type"],
-                    pd.Timestamp(t["decision_date"]), a, b, t["feature_version"],
-                    {"registered_model": cfg.mlflow.registered_model, "version": str(mv.version), "alias": alias,
-                     "source_run_id": t.get("source_run_id", "")})
+    name = cfg.mlflow.registered_model
+    model = mlflow.sklearn.load_model(f"models:/{name}/{mv.version}")
+    return from_tags(mv.tags, mv.version, alias, name, model)
 
 
 # ---------------------------------------------------------------------------

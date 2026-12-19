@@ -188,7 +188,7 @@ def live(cfg: Config, feats=None, labels=None) -> tuple[RoundResult, dict]:
         feats, labels = load_store(cfg)
     t = feats["date"].max()
     res = train_round(cfg, t, feats, labels, None, "live", log=True)
-    return res, register_live_round(cfg, res)
+    return res, register_live_round(cfg, res, feats, labels)
 
 
 # ---------------------------------------------------------------------------
@@ -246,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"aliases set this run: {aliases}")
         print("\n=== Registry: " + cfg.mlflow.registered_model + " ===")
         print(alias_table(cfg).to_string(index=False))
+        print("promotion: `python tasks.py promote` shows the rule's verdict on the challenger")
         print(f"lineage: config_hash {res.lineage['config_hash'][:12]}, git {res.lineage['git_commit'][:12]} "
               f"(dirty={res.lineage['git_dirty']}), train_data_hash {res.lineage['train_data_hash'][:12]}, "
               f"snapshot {res.lineage['snapshot_as_of']}")

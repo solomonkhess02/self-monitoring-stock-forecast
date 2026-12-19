@@ -1,0 +1,50 @@
+{
+ "date": "2026-11-30",
+ "scored_at": "2026-12-19T18:45:33+00:00",
+ "period": "live",
+ "n_stocks": 102,
+ "model_version": "1",
+ "model_type": "lightgbm",
+ "decision_date": "2026-11-30",
+ "train_window": "2011-01-31..2026-09-30",
+ "train_data_hash": "0b547333c61e042a97340fc66a75af6202cae500375d23aba4aa79044e6c44df",
+ "config_hash": "e714a0b6a0cec84e58d69a79ab736b8820ca102001bc211f041b54378d143abe",
+ "git_commit": "e41c2d77e13c58fab2f92c14f8635106ccec5c17",
+ "feature_version": "15d9d007bfadf975ce8fca5b595bf01fe238b5202a649d6b291db930d78d0fcf",
+ "feature_snapshot_hash": [
+  "230e430c57c5a71ec1171fefdd5df6992a80cfbd69fe7e4f6bba20ec271bff72"
+ ],
+ "data_quality": "warn",
+ "checks": [
+  {
+   "rule": "features_present",
+   "status": "PASS",
+   "detail": "102 stocks in the feature file"
+  },
+  {
+   "rule": "feature_version_match",
+   "status": "PASS",
+   "detail": "model expects 15d9d007bfad, file matches"
+  },
+  {
+   "rule": "enough_stocks",
+   "status": "PASS",
+   "detail": "102 stocks (need >= 50)"
+  },
+  {
+   "rule": "missing_share",
+   "status": "PASS",
+   "detail": "NaN share vs training, allowed rise 10%"
+  },
+  {
+   "rule": "macro_fresh",
+   "status": "PASS",
+   "detail": "newest macro value 2026-11-27 (1 business days before t, allowed 5)"
+  },
+  {
+   "rule": "snapshot_status",
+   "status": "WARN",
+   "detail": "snapshot 2026-11-30 status warn: no_stale_prices"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Allow-list: only what the image needs. Data, models, MLflow files and .venv can never slip in.
+*
+!requirements.txt
+!src/
+!configs/
+**/__pycache__/

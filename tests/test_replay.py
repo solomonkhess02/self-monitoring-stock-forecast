@@ -5,13 +5,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from src.promotion import promotion_compare
 from src.replay import (
     decile_weights,
     default_policies,
     log_to_mlflow,
     paired_t,
     portfolio_month,
-    promotion_compare,
     run_replay,
     write_outputs,
 )

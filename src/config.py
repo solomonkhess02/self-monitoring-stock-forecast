@@ -212,6 +212,14 @@ class MlflowConfig(Strict):
     challenger_alias: str
 
 
+class ServingConfig(Strict):
+    host: str
+    port: int = Field(ge=1, le=65535)
+    top_features: int = Field(ge=1)
+    forecasts_dir: str
+    bundle_dir: str
+
+
 # ---------------------------------------------------------------------------
 # Whole config + cross-section rules
 # ---------------------------------------------------------------------------
@@ -228,6 +236,7 @@ class Config(Strict):
     replay: ReplayConfig
     costs: CostsConfig
     mlflow: MlflowConfig
+    serving: ServingConfig
 
     @model_validator(mode="after")
     def _cross_checks(self) -> Config:

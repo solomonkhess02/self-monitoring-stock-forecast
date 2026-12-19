@@ -385,7 +385,7 @@ Each month: monitor the champion → maybe train a challenger → maybe promote 
 | Policy | mean rank IC (t) | net return / year | net t-stat | Sharpe | worst drawdown | retrains → promotions |
 |---|---|---|---|---|---|---|
 | A never | −0.0098 (−0.61) | −0.3% | −0.05 | −0.02 | −63 pts | 0 |
-| B every 12 months | +0.0084 (+0.39) | +11.0% | +1.44 | +0.48 | −41 pts | 8 → 4 |
+| B every 12 months | +0.0084 (+0.39) | +10.9% | +1.44 | +0.48 | −41 pts | 8 → 4 |
 | C on signal | +0.0064 (+0.29) | +7.4% | +0.86 | +0.29 | −44 pts | 8 → 4 |
 | B* always switch | +0.0047 (+0.21) | +5.1% | +0.64 | +0.22 | −61 pts | 8 → 8 |
 
@@ -420,3 +420,63 @@ are summed, not compounded. The comparison *between* policies is fairer than any
 5. **How do you know the replay does not cheat?**
    Labels carry the date they became known, each round trains only on labels known at t, and a garbage-injection test proves later data
    cannot change earlier decisions. Two results also cross-check: policy A matches the stored 2018 model, and B* matches the Stage 3 walk-forward.
+
+---
+
+## Stage 6 — Serving and packaging
+
+### What it does
+| Piece | Command | What you get |
+|---|---|---|
+| Batch scoring | `tasks.py score --date 2026-11-30` | `reports/forecasts/2026-11-30_v1.csv` + a `.json` with the lineage |
+| API | `tasks.py serve` | `/health`, `/model-info`, `/predict` on http://127.0.0.1:8000 (try `/docs`) |
+| Promotion | `tasks.py promote` (`--yes` to act) | moves `@champion` when the rule agrees and you confirm |
+| Model card | `tasks.py model-card` | `models/MODEL_CARD.md`, every number read by code |
+| Docker (optional) | `tasks.py export`, then `docker build` / `docker run` | the same API in a container |
+
+| File | Job |
+|---|---|
+| `src/serving.py` | the shared core: find the champion, read features, check data quality, forecast, explain |
+| `src/score.py`, `src/api.py` | two thin front ends over that core |
+| `src/promotion.py` | the promotion rule (moved here from the replay) and the confirm step |
+| `src/export.py`, `Dockerfile` | the portable bundle and the image |
+
+### Key ideas in plain words
+- **Load by alias.** The API asks "who is `@champion` now?" on every request and reloads only if the version changed.
+  Promoting a model is moving a pointer: no code change, no restart. A test moves the alias while the API is running.
+- **No training/serving skew.** Skew means live features are computed differently from training features. Here the
+  API reads the *same feature files* training used, and refuses to answer if their `feature_version` is not the model's.
+- **Refusing is a valid answer.** A critical data-quality failure returns 503 instead of a forecast that looks fine but is wrong.
+- **Honest labels.** Each forecast says `live`, `gap` or `in_sample`. Asking the 2026 model about March 2020 works, but the
+  answer is marked `in_sample`: the model was trained on that month's outcome.
+- **Explaining one forecast.** Swap one input for its training average and see how far the forecast moves. It works for any
+  model. The effects do not add up exactly, because inputs interact.
+- **The rule advises, a person confirms.** Live training stores the verdict on the challenger. `promote --yes` refuses if the verdict
+  is "keep", missing, or was made against an older champion. The last case matters: "better than v1" says nothing about v3.
+- **Why a bundle for Docker.** MLflow's database stores full Windows paths (`file:///D:/...`), which do not exist inside a Linux
+  container. The bundle uses relative paths and is mounted read-only, so the image contains no data and no model.
+
+### What the real run showed
+- All 102 stocks: the API, the CSV and calling the model directly agree (largest difference 1e-16). The bundle gives the identical answer.
+- For AAPL at 2026-11-30 the three inputs with the largest effect are all **macro** (10-year yield, credit spread, term spread).
+  Macro inputs are the same for every stock, so they mostly move all forecasts together: 101 of 102 forecasts are positive.
+  Use the ranking, not the level.
+- `promote` refuses today's challenger (v2): it was registered before verdicts existed.
+- The model card states the weak point itself: validation IC +0.0067 (t = 0.10), no demonstrated skill. It also warns that this champion was
+  trained with uncommitted code, so its git commit does not fully describe it. Next time, commit first and then train.
+
+### Likely interview questions
+1. **How do you deploy a new model with no downtime?**
+   Register it, move the alias, and the service picks it up on the next request. Rollback is the same move backwards
+   (`promote --version 1 --yes`).
+2. **What is training/serving skew and how did you prevent it?**
+   Features computed differently in production than in training. One feature store feeds both, and the feature
+   definition is hashed, so a mismatch blocks the forecast.
+3. **Why not promote automatically?**
+   The rule rests on at most 12 noisy months. A person checks it, and the decision is recorded with who was replaced, when, and whether
+   it was the rule or a manual override. With more evidence this could be automated.
+4. **What would you add before exposing this API to other teams?**
+   A login, rate limits, HTTPS, request logging, latency and error monitoring, and a shared MLflow server instead of a local file.
+5. **What belongs in a model card?**
+   What the model is for and not for, the data it saw, its results with uncertainty, its limits, and its lineage. Generate it, so
+   that it cannot drift away from the model it describes.

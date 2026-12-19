@@ -25,7 +25,48 @@ jobs:
           pip install -r requirements.txt
 
       - name: Lint (ruff)
-        run: python -m ruff check src tests tasks.py
+        run: python -m ruff check src tests scripts tasks.py
 
       - name: Tests (pytest, synthetic data)
         run: python -m pytest
+
+  # Builds the optional image and calls the API inside it, with a model trained on synthetic data.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Train a demo champion and export it
+        run: |
+          pip install -r requirements.txt
+          python scripts/make_demo_bundle.py demo_bundle
+          chmod -R a+rX demo_bundle
+
+      - name: Build the image
+        run: docker build -t stock-forecast-api .
+
+      - name: Start the API
+        run: |
+          docker run -d --name api -p 127.0.0.1:8000:8000 -v "$PWD/demo_bundle:/bundle:ro" stock-forecast-api
+          for i in $(seq 1 45); do curl -sf http://127.0.0.1:8000/health && exit 0; sleep 2; done
+          docker logs api; exit 1
+
+      - name: Call every endpoint
+        run: |
+          curl -sf http://127.0.0.1:8000/model-info | tee info.json
+          curl -sf "http://127.0.0.1:8000/predict?ticker=T05" | tee predict.json
+          python -c "import json; p = json.load(open('predict.json')); assert p['ticker'] == 'T05' and p['period'] == 'live' and len(p['top_features']) == 5"
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8000/predict?ticker=NOPE')" = "404"
+          test "$(docker exec api id -u)" != "0"
+
+      - name: API logs
+        if: always()
+        run: docker logs api || true

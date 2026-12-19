@@ -134,3 +134,10 @@ mlflow:
   registered_model: "stock_excess_return"
   champion_alias: "champion"
   challenger_alias: "challenger"
+
+serving:
+  host: "127.0.0.1"          # this machine only: the API has no login
+  port: 8000
+  top_features: 5            # features listed with each /predict answer
+  forecasts_dir: "reports/forecasts"
+  bundle_dir: "models/bundle"   # portable champion for Docker (tasks.py export)

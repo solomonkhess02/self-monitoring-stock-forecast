@@ -33,7 +33,6 @@ import numpy as np
 import pandas as pd
 
 from src.config import ROOT, Config, config_hash, load_config, setup_logging
-from src.feature_store import MODEL_FEATURES
 from src.metrics import ic_summary, rank_ic_by_month
 from src.monitor import (
     Deployed,
@@ -45,6 +44,7 @@ from src.monitor import (
     predict,
     retrain_signals,
 )
+from src.promotion import promotion_decision
 from src.train import RoundResult, load_store, train_round
 
 REPORT_DIR = ROOT / "reports" / "replay"
@@ -107,38 +107,6 @@ class Cache:
             row, _, checks = monitor_month(t, ch.dep, ch.ref, self.feats, self.labels, self.cfg, ch.preds, ch.ics)
             ch.rows[t] = (row, checks)
         return ch.rows[t]
-
-
-# ---------------------------------------------------------------------------
-# Promotion rule
-# ---------------------------------------------------------------------------
-def promotion_compare(challenger_ic: pd.Series, champion_ic: pd.Series, champion_train_end, cfg: Config) -> dict:
-    """Compare monthly ICs on months where BOTH are out-of-sample (after the champion's training end)."""
-    p = cfg.promotion
-    common = sorted(set(challenger_ic.dropna().index) & set(champion_ic.dropna().index))
-    months = [m for m in common if m > pd.Timestamp(champion_train_end)][-p.eval_months:]
-    out = {"n_compared": len(months), "months": f"{months[0].date()}..{months[-1].date()}" if months else ""}
-    if len(months) < p.min_eval_months:
-        return {**out, "challenger_ic": np.nan, "champion_ic": np.nan, "diff": np.nan, "promote": False,
-                "note": f"too few comparable months ({len(months)} < {p.min_eval_months})"}
-    ch, cp = float(challenger_ic.loc[months].mean()), float(champion_ic.loc[months].mean())
-    diff = ch - cp
-    promote = bool(diff >= p.min_ic_margin - 1e-12)
-    return {**out, "challenger_ic": ch, "champion_ic": cp, "diff": diff, "promote": promote,
-            "note": f"diff {diff:+.4f} {'>=' if promote else '<'} margin {p.min_ic_margin}"}
-
-
-def promotion_decision(champ: Deployed, rnd: RoundResult, feats: pd.DataFrame, known: pd.DataFrame,
-                       cfg: Config) -> dict:
-    """Challenger = the round's selected model, judged by its selection-fit forecasts on validation
-    (out-of-sample); the champion is scored on the same months with the labels known at t."""
-    vp = rnd.val_preds[rnd.selected]
-    ch_ic = rank_ic_by_month(vp)
-    months = list(ch_ic.index)
-    x = feats[feats["date"].isin(months)]
-    cp = x[["date", "ticker"]].assign(pred=champ.model.predict(x[MODEL_FEATURES]) if len(x) else [])
-    cp_ic = rank_ic_by_month(cp.merge(known[["date", "ticker", "label"]], on=["date", "ticker"]))
-    return promotion_compare(ch_ic, cp_ic, champ.train_end, cfg)
 
 
 # ---------------------------------------------------------------------------
