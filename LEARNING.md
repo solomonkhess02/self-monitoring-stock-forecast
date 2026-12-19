@@ -338,3 +338,85 @@ Thresholds were **not** tuned after seeing these results. Changing the rule is a
 5. **What happens when a data-quality check fails?**
    Warning: log it and alert, and still score. Critical (wrong feature version, too few stocks, missing file): the month is not
    scored and the previous forecasts stand. A model must never silently score features built by a different definition.
+
+### Updated in Stage 5 (2026-12-19): the macro rule is now a z-score band
+`z = (average of the last 12 month-ends − training average) / training std`; a macro input is major if |z| > 2. KS is still reported.
+| | KS rule (Stage 4, above) | z rule (now) |
+|---|---|---|
+| 2018 model: months with the drift trigger | 107 of 107 (from 2018-01) | 58 of 107 (from 2018-09) |
+| Champion at 2026-11-30: major macro inputs | 3 of 6 | 0 of 6 |
+
+The z rule asks a more useful question: "is the model now working far outside the range it was trained on?"
+**Honesty note:** the rule was changed before any policy return had been computed, but after seeing how often the KS
+rule fired over 2018–2026. So Stage 5 is not a fully untouched test of policy C.
+
+---
+
+## Stage 5 — Replay: does *when* you retrain matter?
+
+### What it does
+Replays 2018-01 → 2026-11 month by month, as if live, under different retraining policies. All start from the same model.
+| Policy | Retrains |
+|---|---|
+| A | never |
+| B | every 12 months |
+| C | when the Stage 4 monitor signals (drift or IC), at most once every 6 months |
+| B* (reference) | every 12 months and always switches to the new model (the Stage 3 walk-forward) |
+
+Each month: monitor the champion → maybe train a challenger → maybe promote it → score → long the top 10%, short the bottom 10%.
+
+| File | Job |
+|---|---|
+| `src/replay.py` | policies, promotion rule, portfolio and costs, statistics, chart, MLflow run, CLI |
+| `reports/replay/` | `months.csv`, `decisions.csv`, `summary.csv`, `paired.csv`, `meta.json`, `replay.png` |
+
+### Key ideas in plain words
+- **Champion / challenger.** A retrained model is only a *candidate*. It replaces the champion if its mean rank IC is at least 0.01
+  higher on recent months that **neither model was trained on**. Comparing on months the champion had trained on would
+  favour the champion.
+- **Cooldown.** After a retrain attempt, policy C waits 6 months, so one long alarm does not cause a retrain every month.
+- **Costs.** `turnover = Σ |new weight − old weight|`, `cost = turnover × 0.10%`. Opening the book costs 0.20%; a full flip costs 0.40%.
+- **Paired test.** B and C trade the same months, so compare them month by month: `d = C − B`, `t = mean(d) / (std(d) / √n)`.
+  This removes the market noise they share, which makes it a sharper test than comparing two averages.
+- **No leakage.** The return of month t is the *outcome* of the decision at t, never an input to it. The test replaces everything after
+  t with garbage and checks that every decision and every position up to t is identical.
+
+### What the real run showed (106 months with known outcomes, 17 training rounds)
+| Policy | mean rank IC (t) | net return / year | net t-stat | Sharpe | worst drawdown | retrains → promotions |
+|---|---|---|---|---|---|---|
+| A never | −0.0098 (−0.61) | −0.3% | −0.05 | −0.02 | −63 pts | 0 |
+| B every 12 months | +0.0084 (+0.39) | +11.0% | +1.44 | +0.48 | −41 pts | 8 → 4 |
+| C on signal | +0.0064 (+0.29) | +7.4% | +0.86 | +0.29 | −44 pts | 8 → 4 |
+| B* always switch | +0.0047 (+0.21) | +5.1% | +0.64 | +0.22 | −61 pts | 8 → 8 |
+
+| Paired, net return per month | mean difference | t |
+|---|---|---|
+| **C − B** | −0.30% | **−0.63** |
+| C − A | +0.64% | +0.80 |
+| B − A | +0.94% | +1.28 |
+| B − B* | +0.48% | +1.45 |
+
+**Plain verdict:** nothing here is statistically significant (every |t| < 2).
+- Drift-triggered retraining did **not** beat a simple yearly schedule. Its point estimate is lower, for the same number of retrains (8).
+- Both retraining policies ended above "never retrain", and the promotion gate ended above "always switch". These are the
+  directions you would hope for, but 106 noisy months cannot separate them from luck.
+- One month (2023-04, when C held PLTR, +89% vs SPY) gives 30 of C's 65 points of total return.
+
+**Do not read these as achievable returns.** The stock list is *today's* S&P 100, so past winners are in it by construction
+(survivorship bias). Short-borrow fees and market impact are ignored, and weights are not drifted within the month. Returns
+are summed, not compounded. The comparison *between* policies is fairer than any single return, since all share the same list.
+
+### Likely interview questions
+1. **Did drift-triggered retraining help?**
+   No evidence that it did. C − B is −0.30% a month with t = −0.63. I would run the simple schedule, and keep the monitor for
+   alerts, because it is easier to operate and nothing shows the trigger adds value.
+2. **How do you compare a new model with the live one fairly?**
+   On the same recent months, all after both models' training data ends, with a minimum margin and a minimum number of months.
+3. **What bias is left in your promotion rule?**
+   The challenger was picked as the best of 4 on those same validation months, so its IC is optimistic. The margin only partly
+   offsets this. A cleaner design is a shadow period: run the challenger live without trading it, then compare.
+4. **Policy B earned 11% a year. Would you trade it?**
+   No. Its t-stat is 1.44, its rank IC is close to zero, the stock list has survivorship bias, and a few months drive the result.
+5. **How do you know the replay does not cheat?**
+   Labels carry the date they became known, each round trains only on labels known at t, and a garbage-injection test proves later data
+   cannot change earlier decisions. Two results also cross-check: policy A matches the stored 2018 model, and B* matches the Stage 3 walk-forward.

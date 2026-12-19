@@ -1,0 +1,25 @@
+policy,date,reason,months_since_last,champion,champion_since,challenger,n_compared,months,challenger_ic,champion_ic,diff,note,rule_says_promote,promoted
+B,2019-01-31,schedule,12,lightgbm,2018-01-31,random_forest,12,2017-12-29..2018-11-30,0.0490539,0.0050085,0.0440454,diff +0.0440 >= margin 0.01,True,True
+B,2020-01-31,schedule,12,random_forest,2019-01-31,ridge,12,2018-12-31..2019-11-29,0.0510331,0.0429833,0.0080498,diff +0.0080 < margin 0.01,False,False
+B,2021-01-29,schedule,12,random_forest,2019-01-31,ridge,12,2019-12-31..2020-11-30,-0.0106222,-0.0697041,0.0590819,diff +0.0591 >= margin 0.01,True,True
+B,2022-01-31,schedule,12,ridge,2021-01-29,lightgbm,12,2020-12-31..2021-11-30,0.0732455,0.0563994,0.0168461,diff +0.0168 >= margin 0.01,True,True
+B,2023-01-31,schedule,12,lightgbm,2022-01-31,lightgbm,12,2021-12-31..2022-11-30,-0.0392034,-0.0419025,0.00269907,diff +0.0027 < margin 0.01,False,False
+B,2024-01-31,schedule,12,lightgbm,2022-01-31,ridge,12,2022-12-30..2023-11-30,0.103552,0.0447005,0.0588518,diff +0.0589 >= margin 0.01,True,True
+B,2025-01-31,schedule,12,ridge,2024-01-31,ridge,12,2023-12-29..2024-11-29,0.0624952,0.0615754,0.000919795,diff +0.0009 < margin 0.01,False,False
+B,2026-01-30,schedule,12,ridge,2024-01-31,ridge,12,2024-12-31..2025-11-28,0.0826458,0.0859377,-0.00329185,diff -0.0033 < margin 0.01,False,False
+C,2018-09-28,drift,8,lightgbm,2018-01-31,xgboost,8,2017-12-29..2018-07-31,0.045009,0.0407546,0.00425443,diff +0.0043 < margin 0.01,False,False
+C,2019-03-29,ic,6,lightgbm,2018-01-31,ridge,12,2018-02-28..2019-01-31,0.0389889,-0.0656436,0.104632,diff +0.1046 >= margin 0.01,True,True
+C,2020-10-30,drift,19,ridge,2019-03-29,ridge,12,2019-09-30..2020-08-31,0.0505618,0.0566356,-0.00607381,diff -0.0061 < margin 0.01,False,False
+C,2022-04-29,ic,18,ridge,2019-03-29,lightgbm,12,2021-03-31..2022-02-28,0.0160828,-0.00557661,0.0216594,diff +0.0217 >= margin 0.01,True,True
+C,2023-03-31,drift,11,lightgbm,2022-04-29,random_forest,11,2022-03-31..2023-01-31,0.030362,0.0051502,0.0252118,diff +0.0252 >= margin 0.01,True,True
+C,2023-09-29,drift,6,random_forest,2023-03-31,random_forest,6,2023-02-28..2023-07-31,0.106129,0.181247,-0.0751178,diff -0.0751 < margin 0.01,False,False
+C,2024-03-28,drift+ic,6,random_forest,2023-03-31,ridge,12,2023-02-28..2024-01-31,0.130013,0.0758963,0.0541171,diff +0.0541 >= margin 0.01,True,True
+C,2026-04-30,ic,25,ridge,2024-03-28,ridge,12,2025-03-31..2026-02-27,0.101753,0.0999712,0.0017821,diff +0.0018 < margin 0.01,False,False
+B*,2019-01-31,schedule,12,lightgbm,2018-01-31,random_forest,12,2017-12-29..2018-11-30,0.0490539,0.0050085,0.0440454,diff +0.0440 >= margin 0.01,True,True
+B*,2020-01-31,schedule,12,random_forest,2019-01-31,ridge,12,2018-12-31..2019-11-29,0.0510331,0.0429833,0.0080498,diff +0.0080 < margin 0.01,False,True
+B*,2021-01-29,schedule,12,ridge,2020-01-31,ridge,12,2019-12-31..2020-11-30,-0.0106222,-0.00769721,-0.002925,diff -0.0029 < margin 0.01,False,True
+B*,2022-01-31,schedule,12,ridge,2021-01-29,lightgbm,12,2020-12-31..2021-11-30,0.0732455,0.0563994,0.0168461,diff +0.0168 >= margin 0.01,True,True
+B*,2023-01-31,schedule,12,lightgbm,2022-01-31,lightgbm,12,2021-12-31..2022-11-30,-0.0392034,-0.0419025,0.00269907,diff +0.0027 < margin 0.01,False,True
+B*,2024-01-31,schedule,12,lightgbm,2023-01-31,ridge,12,2022-12-30..2023-11-30,0.103552,-0.132143,0.235696,diff +0.2357 >= margin 0.01,True,True
+B*,2025-01-31,schedule,12,ridge,2024-01-31,ridge,12,2023-12-29..2024-11-29,0.0624952,0.0615754,0.000919795,diff +0.0009 < margin 0.01,False,True
+B*,2026-01-30,schedule,12,ridge,2025-01-31,ridge,12,2024-12-31..2025-11-28,0.0826458,0.0785228,0.00412306,diff +0.0041 < margin 0.01,False,True

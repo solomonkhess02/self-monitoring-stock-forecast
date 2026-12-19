@@ -49,6 +49,11 @@ def cmd_monitor(*extra: str) -> int:
     return run(PY, "-m", "src.monitor", *extra)
 
 
+def cmd_replay(*extra: str) -> int:
+    """Stage 5: python tasks.py replay [--through YYYY-MM-DD] [--no-mlflow]"""
+    return run(PY, "-m", "src.replay", *extra)
+
+
 def cmd_mlflow_ui(*extra: str) -> int:
     """Stage 3: open the MLflow UI on http://127.0.0.1:5000 (Ctrl+C to stop)."""
     from src.tracking import tracking_uri
@@ -115,7 +120,7 @@ COMMANDS = {
     "train": cmd_train,
     "mlflow-ui": cmd_mlflow_ui,
     "monitor": cmd_monitor,
-    "replay": not_built(5),
+    "replay": cmd_replay,
     "score": not_built(6),
     "serve": not_built(6),
     "report": not_built(7),

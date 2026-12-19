@@ -1,5 +1,4 @@
 date,type,level,message
-2026-11-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-11-30,context_drift,info,"raw technicals with PSI > 0.25: raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-11-30,prediction_drift,warning,forecast PSI 5.317 > 0.25 (forecast std 0.0084 vs 0.0280)
 2026-11-30,data_quality,warning,data quality warn: snapshot_status

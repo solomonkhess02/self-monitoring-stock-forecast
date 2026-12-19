@@ -44,6 +44,7 @@ class RoundResult:
     lineage: dict = field(default_factory=dict)
     run_id: str | None = None
     model_uris: dict[str, str] = field(default_factory=dict)
+    val_preds: dict[str, pd.DataFrame] = field(default_factory=dict)   # selection-fit forecasts on validation
 
     def version_tags(self, name: str) -> dict:
         r = self.table.loc[name]
@@ -83,10 +84,10 @@ def train_round(cfg: Config, t, feats: pd.DataFrame, labels: pd.DataFrame, next_
     names = list(cfg.models.candidates) + [BASELINE]
 
     # 1-2. selection on validation. Test labels are not even loaded until a choice is made.
-    rows = {}
+    rows, val_preds = {}, {}
     for n in names:
         m = build_model(n, cfg).fit(sel[MODEL_FEATURES], sel["label"])
-        _, v = _score(m, val)
+        val_preds[n], v = _score(m, val)                      # out-of-sample: Stage 5 promotion uses these
         rows[n] = {f"val_{k}": x for k, x in v.items()}
     vt = pd.DataFrame(rows).T
     ranked = vt.loc[list(cfg.models.candidates), "val_rank_ic"].sort_values(ascending=False, kind="mergesort")
@@ -108,7 +109,7 @@ def train_round(cfg: Config, t, feats: pd.DataFrame, labels: pd.DataFrame, next_
     table.loc[BASELINE, ["val_mae", "test_mae"]] = float("nan")   # a rank is not a return: MAE meaningless
     table.index.name = "model"
 
-    res = RoundResult(kind, split, table, selected, runner_up, beats, preds, models)
+    res = RoundResult(kind, split, table, selected, runner_up, beats, preds, models, val_preds=val_preds)
     store = resolve(cfg.data.features_dir)
     snaps = final["snapshot_hash"].unique()
     res.lineage = {

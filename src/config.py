@@ -160,6 +160,7 @@ class MonitoringConfig(Strict):
     ks_alpha: float = Field(gt=0, lt=1)
     ic_windows: list[int] = Field(min_length=1)
     macro_window_months: int = Field(ge=2)
+    macro_z_major: float = Field(gt=0)
     max_missing_increase: float = Field(ge=0, le=1)
     pred_ref_months: int = Field(ge=1)
     macro_stale_bdays: int = Field(ge=0)
@@ -182,6 +183,7 @@ class RetrainConfig(Strict):
 
 class PromotionConfig(Strict):
     eval_months: int = Field(ge=1)
+    min_eval_months: int = Field(ge=1)
     min_ic_margin: float = Field(ge=0)
 
 

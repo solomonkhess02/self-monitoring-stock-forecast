@@ -101,7 +101,8 @@ monitoring:
   psi_major: 0.25
   ks_alpha: 0.01             # KS p-value below this = distribution changed
   ic_windows: [6, 12]        # rolling rank-IC windows in months (labels up to t-1 only)
-  macro_window_months: 12    # macro inputs: last 12 month-end values vs the training months (KS test)
+  macro_window_months: 12    # macro inputs: last 12 month-end values vs the training months
+  macro_z_major: 2.0         # macro input MAJOR if |recent mean - training mean| > 2 training std (KS is reported only)
   max_missing_increase: 0.10 # data quality: warn if an input's NaN share rises > 10 points over training
   pred_ref_months: 12        # prediction drift reference: forecasts on the last 12 training months
   macro_stale_bdays: 5       # data quality: warn if the newest macro value is > 5 business days old
@@ -115,7 +116,8 @@ retrain:
   cooldown_months: 6         # policy C cannot retrain again within 6 months
 
 promotion:
-  eval_months: 12            # compare on the last 12 months whose labels are already known
+  eval_months: 12            # compare on at most 12 recent months where BOTH models are out-of-sample
+  min_eval_months: 6         # fewer comparable months than this -> keep the champion
   min_ic_margin: 0.01        # challenger must beat champion's mean rank IC by this much
 
 replay:

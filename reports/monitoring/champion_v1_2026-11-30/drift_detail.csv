@@ -1,10 +1,10 @@
 date,layer,feature,psi,band,ks_stat,ks_p,ks_changed,z,ref_mean,cur_mean
-2026-11-30,macro input,dgs10,,major,0.814815,1.86801e-08,True,1.75025,2.65788,4.54917
+2026-11-30,macro input,dgs10,,stable,0.814815,1.86801e-08,True,1.75025,2.65788,4.54917
 2026-11-30,macro input,dgs10_chg_3m,,stable,0.402116,0.0372376,False,0.483748,0.0307937,0.229167
-2026-11-30,macro input,term_spread,,major,0.502646,0.00375026,True,-0.446636,0.855185,0.466667
+2026-11-30,macro input,term_spread,,stable,0.502646,0.00375026,True,-0.446636,0.855185,0.466667
 2026-11-30,macro input,vix,,stable,0.285714,0.261828,False,0.0531815,18.0899,18.4308
 2026-11-30,macro input,vix_chg_1m,,stable,0.222222,0.559911,False,0.141589,-0.0197354,0.750833
-2026-11-30,macro input,credit_spread,,major,0.804233,3.44602e-08,True,-1.24596,2.29524,1.61833
+2026-11-30,macro input,credit_spread,,stable,0.804233,3.44602e-08,True,-1.24596,2.29524,1.61833
 2026-11-30,raw context,raw_mom_1m,0.115686,moderate,0.126826,0.0709753,False,,0.0143978,-0.00966899
 2026-11-30,raw context,raw_mom_3m,0.184269,moderate,0.138747,0.0370079,False,,0.0440778,-0.00565083
 2026-11-30,raw context,raw_mom_6m,0.189178,moderate,0.115289,0.126047,False,,0.0901152,0.0507335

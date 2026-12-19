@@ -1,112 +1,107 @@
 date,type,level,message
-2018-01-31,input_drift,warning,"3 macro inputs with major drift (term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-01-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-01-31,data_quality,warning,data quality warn: snapshot_status
-2018-02-28,input_drift,warning,"3 macro inputs with major drift (term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-02-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-02-28,data_quality,warning,data quality warn: snapshot_status
-2018-03-29,input_drift,warning,"3 macro inputs with major drift (term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-03-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-03-29,data_quality,warning,data quality warn: snapshot_status
-2018-04-30,input_drift,warning,"3 macro inputs with major drift (term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-04-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-04-30,data_quality,warning,data quality warn: snapshot_status
-2018-05-31,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-05-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-05-31,data_quality,warning,data quality warn: snapshot_status
-2018-06-29,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2018-06-29,input_drift,info,1 macro input with major drift (credit_spread)
 2018-06-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-06-29,data_quality,warning,data quality warn: snapshot_status
-2018-07-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2018-07-31,input_drift,info,1 macro input with major drift (credit_spread)
 2018-07-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m (model sees ranks, not these values)"
 2018-07-31,ic_decay,warning,IC6 -0.0191 < 0.0 (1 month(s) in a row)
 2018-07-31,data_quality,warning,data quality warn: snapshot_status
-2018-08-31,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2018-08-31,input_drift,info,1 macro input with major drift (credit_spread)
 2018-08-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_vol_1m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-08-31,data_quality,warning,data quality warn: snapshot_status
-2018-09-28,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2018-09-28,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-09-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_vol_3m,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-09-28,ic_decay,warning,IC6 -0.0098 < 0.0 (1 month(s) in a row)
 2018-09-28,data_quality,warning,data quality warn: snapshot_status
-2018-10-31,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2018-10-31,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-10-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-10-31,prediction_drift,warning,forecast PSI 0.794 > 0.25 (forecast std 0.0131 vs 0.0096)
 2018-10-31,ic_decay,warning,IC6 -0.0301 < 0.0 (2 month(s) in a row)
 2018-10-31,data_quality,warning,data quality warn: snapshot_status
-2018-11-30,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2018-11-30,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2018-11-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma (model sees ranks, not these values)"
 2018-11-30,ic_decay,warning,IC6 -0.0307 < 0.0 (3 month(s) in a row) -> IC RETRAIN TRIGGER
 2018-11-30,data_quality,warning,data quality warn: snapshot_status
-2018-12-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2018-12-31,input_drift,info,1 macro input with major drift (term_spread)
 2018-12-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2018-12-31,prediction_drift,warning,forecast PSI 0.576 > 0.25 (forecast std 0.0120 vs 0.0096)
 2018-12-31,ic_decay,warning,IC6 -0.0194 < 0.0 (4 month(s) in a row) -> IC RETRAIN TRIGGER
 2018-12-31,data_quality,warning,data quality warn: snapshot_status
-2019-01-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-01-31,input_drift,info,1 macro input with major drift (term_spread)
 2019-01-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2019-01-31,ic_decay,warning,IC6 -0.0822 < 0.0 (5 month(s) in a row) -> IC RETRAIN TRIGGER
 2019-01-31,data_quality,warning,data quality warn: snapshot_status
-2019-02-28,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-02-28,input_drift,info,1 macro input with major drift (term_spread)
 2019-02-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2019-02-28,ic_decay,warning,IC6 -0.1459 < 0.0 (6 month(s) in a row) -> IC RETRAIN TRIGGER
 2019-02-28,data_quality,warning,data quality warn: snapshot_status
-2019-03-29,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-03-29,input_drift,info,1 macro input with major drift (term_spread)
 2019-03-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_max_drawdown_6m,raw_volume_zscore_3m (model sees ranks, not these values)"
 2019-03-29,ic_decay,warning,IC6 -0.1161 < 0.0 (7 month(s) in a row) -> IC RETRAIN TRIGGER
 2019-03-29,data_quality,warning,data quality warn: snapshot_status
-2019-04-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-04-30,input_drift,info,1 macro input with major drift (term_spread)
 2019-04-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_max_drawdown_6m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2019-04-30,ic_decay,warning,IC6 -0.0682 < 0.0 (8 month(s) in a row) -> IC RETRAIN TRIGGER
 2019-04-30,data_quality,warning,data quality warn: snapshot_status
-2019-05-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-05-31,input_drift,info,1 macro input with major drift (term_spread)
 2019-05-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma (model sees ranks, not these values)"
 2019-05-31,ic_decay,warning,IC6 -0.1139 < 0.0 (9 month(s) in a row) -> IC RETRAIN TRIGGER
 2019-05-31,data_quality,warning,data quality warn: snapshot_status
-2019-06-28,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-06-28,input_drift,info,1 macro input with major drift (term_spread)
 2019-06-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_rsi_14 (model sees ranks, not these values)"
 2019-06-28,ic_decay,warning,IC6 -0.0719 < 0.0 (10 month(s) in a row) -> IC RETRAIN TRIGGER
 2019-06-28,data_quality,warning,data quality warn: snapshot_status
-2019-07-31,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-07-31,input_drift,info,1 macro input with major drift (term_spread)
 2019-07-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_vol_3m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2019-07-31,data_quality,warning,data quality warn: snapshot_status
-2019-08-30,input_drift,warning,"3 macro inputs with major drift (dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-08-30,input_drift,info,1 macro input with major drift (term_spread)
 2019-08-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_12_1,raw_vol_1m,raw_vol_3m (model sees ranks, not these values)"
 2019-08-30,prediction_drift,warning,forecast PSI 0.724 > 0.25 (forecast std 0.0182 vs 0.0096)
 2019-08-30,data_quality,warning,data quality warn: snapshot_status
-2019-09-30,input_drift,warning,"3 macro inputs with major drift (dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-09-30,input_drift,info,1 macro input with major drift (term_spread)
 2019-09-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_12_1,raw_vol_1m,raw_vol_3m (model sees ranks, not these values)"
 2019-09-30,prediction_drift,warning,forecast PSI 0.495 > 0.25 (forecast std 0.0142 vs 0.0096)
 2019-09-30,data_quality,warning,data quality warn: snapshot_status
-2019-10-31,input_drift,warning,"3 macro inputs with major drift (dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-10-31,input_drift,info,1 macro input with major drift (term_spread)
 2019-10-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_volume_zscore_3m (model sees ranks, not these values)"
 2019-10-31,prediction_drift,warning,forecast PSI 0.287 > 0.25 (forecast std 0.0139 vs 0.0096)
 2019-10-31,data_quality,warning,data quality warn: snapshot_status
-2019-11-29,input_drift,warning,"3 macro inputs with major drift (dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-11-29,input_drift,info,1 macro input with major drift (term_spread)
 2019-11-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_rsi_14 (model sees ranks, not these values)"
 2019-11-29,data_quality,warning,data quality warn: snapshot_status
-2019-12-31,input_drift,warning,"3 macro inputs with major drift (dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2019-12-31,input_drift,info,1 macro input with major drift (term_spread)
 2019-12-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2019-12-31,data_quality,warning,data quality warn: snapshot_status
-2020-01-31,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-01-31,input_drift,info,1 macro input with major drift (term_spread)
 2020-01-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_vol_1m,raw_max_drawdown_6m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-01-31,prediction_drift,warning,forecast PSI 0.451 > 0.25 (forecast std 0.0163 vs 0.0096)
 2020-01-31,data_quality,warning,data quality warn: snapshot_status
-2020-02-28,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-02-28,input_drift,info,1 macro input with major drift (term_spread)
 2020-02-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-02-28,prediction_drift,warning,forecast PSI 0.767 > 0.25 (forecast std 0.0116 vs 0.0096)
 2020-02-28,data_quality,warning,data quality warn: snapshot_status
-2020-03-31,input_drift,warning,"2 macro inputs with major drift (term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-03-31,input_drift,info,1 macro input with major drift (term_spread)
 2020-03-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-03-31,data_quality,warning,data quality warn: snapshot_status
-2020-04-30,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-04-30,input_drift,info,1 macro input with major drift (term_spread)
 2020-04-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-04-30,prediction_drift,warning,forecast PSI 0.610 > 0.25 (forecast std 0.0129 vs 0.0096)
 2020-04-30,data_quality,warning,data quality warn: snapshot_status
-2020-05-29,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-05-29,input_drift,info,1 macro input with major drift (term_spread)
 2020-05-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-05-29,ic_decay,warning,IC6 -0.0337 < 0.0 (1 month(s) in a row)
 2020-05-29,data_quality,warning,data quality warn: snapshot_status
-2020-06-30,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-06-30,input_drift,info,1 macro input with major drift (term_spread)
 2020-06-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma (model sees ranks, not these values)"
 2020-06-30,prediction_drift,warning,forecast PSI 0.319 > 0.25 (forecast std 0.0121 vs 0.0096)
 2020-06-30,ic_decay,warning,IC6 -0.0488 < 0.0 (2 month(s) in a row)
@@ -116,11 +111,11 @@ date,type,level,message
 2020-07-31,prediction_drift,warning,forecast PSI 0.354 > 0.25 (forecast std 0.0154 vs 0.0096)
 2020-07-31,ic_decay,warning,IC6 -0.0565 < 0.0 (3 month(s) in a row) -> IC RETRAIN TRIGGER
 2020-07-31,data_quality,warning,data quality warn: snapshot_status
-2020-08-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-08-31,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2020-08-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-08-31,ic_decay,warning,IC6 -0.0653 < 0.0 (4 month(s) in a row) -> IC RETRAIN TRIGGER
 2020-08-31,data_quality,warning,data quality warn: snapshot_status
-2020-09-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-09-30,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2020-09-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-09-30,prediction_drift,warning,forecast PSI 0.277 > 0.25 (forecast std 0.0135 vs 0.0096)
 2020-09-30,ic_decay,warning,IC6 -0.0723 < 0.0 (5 month(s) in a row) -> IC RETRAIN TRIGGER
@@ -135,136 +130,125 @@ date,type,level,message
 2020-11-30,prediction_drift,warning,forecast PSI 0.369 > 0.25 (forecast std 0.0125 vs 0.0096)
 2020-11-30,ic_decay,warning,IC6 -0.0549 < 0.0 (7 month(s) in a row) -> IC RETRAIN TRIGGER
 2020-11-30,data_quality,warning,data quality warn: snapshot_status
-2020-12-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2020-12-31,input_drift,warning,"2 macro inputs with major drift (dgs10,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
 2020-12-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2020-12-31,prediction_drift,warning,forecast PSI 0.349 > 0.25 (forecast std 0.0147 vs 0.0096)
 2020-12-31,ic_decay,warning,IC6 -0.0331 < 0.0 (8 month(s) in a row) -> IC RETRAIN TRIGGER
 2020-12-31,data_quality,warning,data quality warn: snapshot_status
-2021-01-29,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-01-29,input_drift,warning,"2 macro inputs with major drift (dgs10,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
 2021-01-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-01-29,prediction_drift,warning,forecast PSI 0.351 > 0.25 (forecast std 0.0143 vs 0.0096)
 2021-01-29,data_quality,warning,data quality warn: snapshot_status
-2021-02-26,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-02-26,input_drift,warning,"2 macro inputs with major drift (dgs10,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
 2021-02-26,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-02-26,data_quality,warning,data quality warn: snapshot_status
-2021-03-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-03-31,input_drift,warning,"2 macro inputs with major drift (dgs10,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
 2021-03-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-03-31,prediction_drift,warning,forecast PSI 0.523 > 0.25 (forecast std 0.0155 vs 0.0096)
 2021-03-31,data_quality,warning,data quality warn: snapshot_status
-2021-04-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-04-30,input_drift,info,1 macro input with major drift (dgs10)
 2021-04-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-04-30,prediction_drift,warning,forecast PSI 0.335 > 0.25 (forecast std 0.0148 vs 0.0096)
 2021-04-30,data_quality,warning,data quality warn: snapshot_status
-2021-05-28,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-05-28,input_drift,info,1 macro input with major drift (dgs10)
 2021-05-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-05-28,data_quality,warning,data quality warn: snapshot_status
-2021-06-30,input_drift,warning,"2 macro inputs with major drift (dgs10,vix) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-06-30,input_drift,info,1 macro input with major drift (dgs10)
 2021-06-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2021-06-30,data_quality,warning,data quality warn: snapshot_status
-2021-07-30,input_drift,warning,"3 macro inputs with major drift (dgs10,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-07-30,input_drift,info,1 macro input with major drift (dgs10)
 2021-07-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_mom_12_1,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-07-30,prediction_drift,warning,forecast PSI 0.606 > 0.25 (forecast std 0.0145 vs 0.0096)
 2021-07-30,data_quality,warning,data quality warn: snapshot_status
-2021-08-31,input_drift,warning,"3 macro inputs with major drift (dgs10,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2021-08-31,input_drift,info,1 macro input with major drift (dgs10)
 2021-08-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_mom_12_1,raw_vol_3m,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-08-31,prediction_drift,warning,forecast PSI 0.409 > 0.25 (forecast std 0.0121 vs 0.0096)
 2021-08-31,data_quality,warning,data quality warn: snapshot_status
-2021-09-30,input_drift,warning,"3 macro inputs with major drift (dgs10,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2021-09-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_12_1,raw_vol_1m,raw_rsi_14,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-09-30,data_quality,warning,data quality warn: snapshot_status
-2021-10-29,input_drift,warning,"3 macro inputs with major drift (dgs10,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2021-10-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14 (model sees ranks, not these values)"
 2021-10-29,prediction_drift,warning,forecast PSI 0.334 > 0.25 (forecast std 0.0129 vs 0.0096)
 2021-10-29,data_quality,warning,data quality warn: snapshot_status
-2021-11-30,input_drift,warning,"3 macro inputs with major drift (dgs10,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2021-11-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2021-11-30,data_quality,warning,data quality warn: snapshot_status
-2021-12-31,input_drift,warning,"3 macro inputs with major drift (dgs10,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2021-12-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_volume_zscore_3m (model sees ranks, not these values)"
 2021-12-31,prediction_drift,warning,forecast PSI 0.528 > 0.25 (forecast std 0.0151 vs 0.0096)
 2021-12-31,data_quality,warning,data quality warn: snapshot_status
-2022-01-31,input_drift,warning,"3 macro inputs with major drift (dgs10,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2022-01-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-01-31,prediction_drift,warning,forecast PSI 0.443 > 0.25 (forecast std 0.0091 vs 0.0096)
 2022-01-31,data_quality,warning,data quality warn: snapshot_status
-2022-02-28,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2022-02-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-02-28,data_quality,warning,data quality warn: snapshot_status
-2022-03-31,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2022-03-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-03-31,data_quality,warning,data quality warn: snapshot_status
-2022-04-29,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2022-04-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-04-29,prediction_drift,warning,forecast PSI 0.494 > 0.25 (forecast std 0.0110 vs 0.0096)
 2022-04-29,ic_decay,warning,IC6 -0.0450 < 0.0 (1 month(s) in a row)
 2022-04-29,data_quality,warning,data quality warn: snapshot_status
-2022-05-31,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2022-05-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-05-31,ic_decay,warning,IC6 -0.0373 < 0.0 (2 month(s) in a row)
 2022-05-31,data_quality,warning,data quality warn: snapshot_status
-2022-06-30,input_drift,warning,"3 macro inputs with major drift (term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2022-06-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2022-06-30,data_quality,warning,data quality warn: snapshot_status
-2022-07-29,input_drift,warning,"3 macro inputs with major drift (term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2022-07-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-07-29,ic_decay,warning,IC6 -0.0131 < 0.0 (1 month(s) in a row)
 2022-07-29,data_quality,warning,data quality warn: snapshot_status
-2022-08-31,input_drift,warning,"4 macro inputs with major drift (dgs10_chg_3m,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2022-08-31,input_drift,info,1 macro input with major drift (term_spread)
 2022-08-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-08-31,ic_decay,warning,IC6 -0.0291 < 0.0 (2 month(s) in a row)
 2022-08-31,data_quality,warning,data quality warn: snapshot_status
-2022-09-30,input_drift,warning,"4 macro inputs with major drift (dgs10_chg_3m,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2022-09-30,input_drift,info,1 macro input with major drift (term_spread)
 2022-09-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-09-30,data_quality,warning,data quality warn: snapshot_status
-2022-10-31,input_drift,warning,"4 macro inputs with major drift (dgs10_chg_3m,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2022-10-31,input_drift,info,1 macro input with major drift (term_spread)
 2022-10-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-10-31,prediction_drift,warning,forecast PSI 0.307 > 0.25 (forecast std 0.0093 vs 0.0096)
 2022-10-31,data_quality,warning,data quality warn: snapshot_status
-2022-11-30,input_drift,warning,"5 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2022-11-30,input_drift,info,1 macro input with major drift (term_spread)
 2022-11-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-11-30,data_quality,warning,data quality warn: snapshot_status
-2022-12-30,input_drift,warning,"5 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2022-12-30,input_drift,info,1 macro input with major drift (term_spread)
 2022-12-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2022-12-30,data_quality,warning,data quality warn: snapshot_status
-2023-01-31,input_drift,warning,"5 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-01-31,input_drift,info,1 macro input with major drift (term_spread)
 2023-01-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_beta_1y (model sees ranks, not these values)"
 2023-01-31,prediction_drift,warning,forecast PSI 0.304 > 0.25 (forecast std 0.0107 vs 0.0096)
 2023-01-31,data_quality,warning,data quality warn: snapshot_status
-2023-02-28,input_drift,warning,"5 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-02-28,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-02-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2023-02-28,data_quality,warning,data quality warn: snapshot_status
-2023-03-31,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-03-31,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-03-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2023-03-31,ic_decay,warning,IC6 -0.0370 < 0.0 (1 month(s) in a row)
 2023-03-31,data_quality,warning,data quality warn: snapshot_status
-2023-04-28,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-04-28,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-04-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2023-04-28,ic_decay,warning,IC6 -0.0406 < 0.0 (2 month(s) in a row)
 2023-04-28,data_quality,warning,data quality warn: snapshot_status
-2023-05-31,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-05-31,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-05-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2023-05-31,ic_decay,warning,IC6 -0.0308 < 0.0 (3 month(s) in a row) -> IC RETRAIN TRIGGER
 2023-05-31,data_quality,warning,data quality warn: snapshot_status
-2023-06-30,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-06-30,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-06-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2023-06-30,ic_decay,warning,IC6 -0.0667 < 0.0 (4 month(s) in a row) -> IC RETRAIN TRIGGER
 2023-06-30,data_quality,warning,data quality warn: snapshot_status
-2023-07-31,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-07-31,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-07-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14 (model sees ranks, not these values)"
 2023-07-31,ic_decay,warning,IC6 -0.0097 < 0.0 (5 month(s) in a row) -> IC RETRAIN TRIGGER
 2023-07-31,data_quality,warning,data quality warn: snapshot_status
-2023-08-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-08-31,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-08-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_dist_from_200d_ma,raw_volume_zscore_3m (model sees ranks, not these values)"
 2023-08-31,ic_decay,warning,IC6 -0.0268 < 0.0 (6 month(s) in a row) -> IC RETRAIN TRIGGER
 2023-08-31,data_quality,warning,data quality warn: snapshot_status
-2023-09-29,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-09-29,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-09-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2023-09-29,data_quality,warning,data quality warn: snapshot_status
-2023-10-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-10-31,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-10-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2023-10-31,ic_decay,warning,IC6 -0.0292 < 0.0 (1 month(s) in a row)
 2023-10-31,data_quality,warning,data quality warn: snapshot_status
-2023-11-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2023-11-30,input_drift,warning,"2 macro inputs with major drift (dgs10,term_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2023-11-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_12_1,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y (model sees ranks, not these values)"
 2023-11-30,ic_decay,warning,IC6 -0.0337 < 0.0 (2 month(s) in a row)
 2023-11-30,data_quality,warning,data quality warn: snapshot_status
@@ -289,7 +273,7 @@ date,type,level,message
 2024-04-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2024-04-30,ic_decay,warning,IC6 -0.0459 < 0.0 (7 month(s) in a row) -> IC RETRAIN TRIGGER
 2024-04-30,data_quality,warning,data quality warn: snapshot_status
-2024-05-31,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2024-05-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2024-05-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_vol_3m,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2024-05-31,ic_decay,warning,IC6 -0.0490 < 0.0 (8 month(s) in a row) -> IC RETRAIN TRIGGER
 2024-05-31,data_quality,warning,data quality warn: snapshot_status
@@ -338,11 +322,11 @@ date,type,level,message
 2025-05-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2025-05-30,ic_decay,warning,IC6 -0.0650 < 0.0 (1 month(s) in a row)
 2025-05-30,data_quality,warning,data quality warn: snapshot_status
-2025-06-30,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2025-06-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2025-06-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2025-06-30,ic_decay,warning,IC6 -0.1574 < 0.0 (2 month(s) in a row)
 2025-06-30,data_quality,warning,data quality warn: snapshot_status
-2025-07-31,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2025-07-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2025-07-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2025-07-31,ic_decay,warning,IC6 -0.1567 < 0.0 (3 month(s) in a row) -> IC RETRAIN TRIGGER
 2025-07-31,data_quality,warning,data quality warn: snapshot_status
@@ -358,57 +342,57 @@ date,type,level,message
 2025-10-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2025-10-31,ic_decay,warning,IC6 -0.1928 < 0.0 (6 month(s) in a row) -> IC RETRAIN TRIGGER
 2025-10-31,data_quality,warning,data quality warn: snapshot_status
-2025-11-28,input_drift,warning,"4 macro inputs with major drift (dgs10,term_spread,vix,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2025-11-28,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2025-11-28,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2025-11-28,ic_decay,warning,IC6 -0.1034 < 0.0 (7 month(s) in a row) -> IC RETRAIN TRIGGER
 2025-11-28,data_quality,warning,data quality warn: snapshot_status
-2025-12-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2025-12-31,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2025-12-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2025-12-31,ic_decay,warning,IC6 -0.0576 < 0.0 (8 month(s) in a row) -> IC RETRAIN TRIGGER
 2025-12-31,data_quality,warning,data quality warn: snapshot_status
-2026-01-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-01-30,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-01-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-01-30,ic_decay,warning,IC6 -0.0489 < 0.0 (9 month(s) in a row) -> IC RETRAIN TRIGGER
 2026-01-30,data_quality,warning,data quality warn: snapshot_status
-2026-02-27,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-02-27,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-02-27,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-02-27,ic_decay,warning,IC6 -0.0197 < 0.0 (10 month(s) in a row) -> IC RETRAIN TRIGGER
 2026-02-27,data_quality,warning,data quality warn: snapshot_status
-2026-03-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-03-31,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-03-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-03-31,prediction_drift,warning,forecast PSI 0.802 > 0.25 (forecast std 0.0139 vs 0.0096)
 2026-03-31,ic_decay,warning,IC6 -0.0041 < 0.0 (11 month(s) in a row) -> IC RETRAIN TRIGGER
 2026-03-31,data_quality,warning,data quality warn: snapshot_status
-2026-04-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-04-30,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-04-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-04-30,prediction_drift,warning,forecast PSI 0.258 > 0.25 (forecast std 0.0074 vs 0.0096)
 2026-04-30,data_quality,warning,data quality warn: snapshot_status
-2026-05-29,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-05-29,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-05-29,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_3m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2026-05-29,ic_decay,warning,IC6 -0.0587 < 0.0 (1 month(s) in a row)
 2026-05-29,data_quality,warning,data quality warn: snapshot_status
-2026-06-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-06-30,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-06-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_6m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-06-30,ic_decay,warning,IC6 -0.0047 < 0.0 (2 month(s) in a row)
 2026-06-30,data_quality,warning,data quality warn: snapshot_status
-2026-07-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-07-31,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-07-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_dist_from_200d_ma,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-07-31,ic_decay,warning,IC6 -0.0333 < 0.0 (3 month(s) in a row) -> IC RETRAIN TRIGGER
 2026-07-31,data_quality,warning,data quality warn: snapshot_status
-2026-08-31,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-08-31,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-08-31,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-08-31,ic_decay,warning,IC6 -0.0806 < 0.0 (4 month(s) in a row) -> IC RETRAIN TRIGGER
 2026-08-31,data_quality,warning,data quality warn: snapshot_status
-2026-09-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-09-30,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-09-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_dist_from_200d_ma,raw_beta_1y (model sees ranks, not these values)"
 2026-09-30,prediction_drift,warning,forecast PSI 0.458 > 0.25 (forecast std 0.0100 vs 0.0096)
 2026-09-30,ic_decay,warning,IC6 -0.0752 < 0.0 (5 month(s) in a row) -> IC RETRAIN TRIGGER
 2026-09-30,data_quality,warning,data quality warn: snapshot_status
-2026-10-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-10-30,input_drift,warning,"2 macro inputs with major drift (dgs10,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-10-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_12_1,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-10-30,ic_decay,warning,IC6 -0.0669 < 0.0 (6 month(s) in a row) -> IC RETRAIN TRIGGER
 2026-10-30,data_quality,warning,data quality warn: snapshot_status
-2026-11-30,input_drift,warning,"4 macro inputs with major drift (dgs10,dgs10_chg_3m,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
+2026-11-30,input_drift,warning,"3 macro inputs with major drift (dgs10,term_spread,credit_spread) >= 2 -> DRIFT RETRAIN TRIGGER"
 2026-11-30,context_drift,info,"raw technicals with PSI > 0.25: raw_mom_1m,raw_mom_3m,raw_vol_1m,raw_vol_3m,raw_max_drawdown_6m,raw_rsi_14,raw_beta_1y,raw_volume_zscore_3m (model sees ranks, not these values)"
 2026-11-30,prediction_drift,warning,forecast PSI 0.636 > 0.25 (forecast std 0.0123 vs 0.0096)
 2026-11-30,ic_decay,warning,IC6 -0.0095 < 0.0 (7 month(s) in a row) -> IC RETRAIN TRIGGER

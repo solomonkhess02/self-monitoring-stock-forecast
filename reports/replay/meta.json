@@ -1,0 +1,30 @@
+{
+ "months": "2018-01-31..2026-11-30",
+ "pnl_months": 106,
+ "policies": {
+  "A": "never retrain",
+  "B": "every 12 months",
+  "C": "on monitor signal, cooldown 6m",
+  "B*": "every 12 months, always switch (reference)"
+ },
+ "training_rounds": 17,
+ "config_hash": "76b01063b7f1cbbe83fd225e5fea4e83b43928474caf9287369a48a67f9261d8",
+ "retrain": {
+  "schedule_months": 12,
+  "drift_min_features": 2,
+  "ic_window": 6,
+  "ic_threshold": 0.0,
+  "ic_breach_months": 3,
+  "cooldown_months": 6
+ },
+ "promotion": {
+  "eval_months": 12,
+  "min_eval_months": 6,
+  "min_ic_margin": 0.01
+ },
+ "costs": {
+  "bps_per_side": 10.0,
+  "n_buckets": 10
+ },
+ "macro_z_major": 2.0
+}

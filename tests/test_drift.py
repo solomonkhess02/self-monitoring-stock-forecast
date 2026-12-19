@@ -41,6 +41,10 @@ def test_ks_and_macro_rule(cfg) -> None:
     assert moved["band"] == "major" and moved["ks_p"] < cfg.monitoring.ks_alpha and moved["z"] > 2
     same = macro_drift(ref, ref[:12], cfg)
     assert same["band"] == "stable"
-    assert macro_drift(ref, [1.0], cfg)["band"] == "n/a"                 # too few values to test
+    assert macro_drift([1.0], ref[:12], cfg)["band"] == "n/a"           # no training spread to compare with
+    # A level that has wandered (12 similar values) but stays inside the training range:
+    # KS calls it different (the 12 values bunch together), the z rule does not -> stable.
+    parked = macro_drift(ref, np.full(12, 1.5) + rng.normal(0, 0.05, 12), cfg)
+    assert parked["ks_changed"] and parked["band"] == "stable" and 1 < parked["z"] < 2
     d = numeric_drift(ref, rng.normal(3, 1, 100), cfg)
     assert d["band"] == "major" and d["ks_changed"]

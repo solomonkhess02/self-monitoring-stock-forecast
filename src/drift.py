@@ -12,8 +12,12 @@ distributions; p < ks_alpha -> "the distributions differ". Works for small sampl
 assumes independent draws. Monthly macro values are autocorrelated, so the p-values are
 over-confident (it will call drift more often than a fair test would).
 
-Macro rule: KS on the last `macro_window_months` month-end values vs the training months'
-values; p < ks_alpha -> MAJOR. z = (recent mean - ref mean) / ref std says which way and how far.
+Macro rule (z band): z = (mean of the last `macro_window_months` month-end values - training mean)
+/ training std; |z| > macro_z_major (2) -> MAJOR, i.e. the inputs now sit far outside what the model
+was trained on. KS is still computed and reported, but no longer decides the band.
+History: Stage 4 first used "KS p < ks_alpha -> MAJOR". On real data it fired in 107 of 107 months,
+even for a model trained 2 months earlier: rates and spreads are LEVELS that wander for years, so a
+12-month slice never looks like a multi-year pool, and KS is over-confident on autocorrelated data.
 """
 from __future__ import annotations
 
@@ -75,11 +79,14 @@ def numeric_drift(ref, cur, cfg: Config) -> dict:
 
 
 def macro_drift(ref, cur, cfg: Config) -> dict:
-    """KS-based rule for one-value-per-month inputs. MAJOR if p < ks_alpha."""
+    """Rule for one-value-per-month inputs: MAJOR if |z| > macro_z_major. KS reported alongside."""
     ref, cur = _clean(ref), _clean(cur)
     stat, p = ks(ref, cur)
     sd = ref.std(ddof=1) if len(ref) > 1 else float("nan")
     z = float((cur.mean() - ref.mean()) / sd) if len(cur) and sd and sd > 0 else float("nan")
-    major = bool(p < cfg.monitoring.ks_alpha) if not np.isnan(p) else False
-    return {"psi": float("nan"), "band": "major" if major else ("n/a" if np.isnan(p) else "stable"),
-            "ks_stat": stat, "ks_p": p, "ks_changed": major, "z": z}
+    if np.isnan(z):
+        band = "n/a"
+    else:
+        band = "major" if abs(z) > cfg.monitoring.macro_z_major else "stable"
+    return {"psi": float("nan"), "band": band, "ks_stat": stat, "ks_p": p,
+            "ks_changed": bool(p < cfg.monitoring.ks_alpha) if not np.isnan(p) else False, "z": z}

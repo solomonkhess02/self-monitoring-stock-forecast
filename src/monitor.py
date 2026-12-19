@@ -2,7 +2,7 @@
 
 At month t the monitor answers four questions, using ONLY what is known at t:
   1. inputs    - are the model's inputs still distributed like its training data?
-                 macro inputs (raw units): KS on the last 12 month-ends vs training months
+                 macro inputs (raw units): |z| of the last 12 month-ends vs training months > 2
                  technical inputs are RANKED each month, so their spread cannot drift; the
                  raw (unranked) values are checked as context only
   2. forecasts - are the forecasts at t distributed like the forecasts on training data? (PSI/KS)
@@ -419,7 +419,7 @@ def plot(res: MonitorResult, path: Path, cfg: Config) -> None:
     right_label(a, len(MACRO) + 0.6, "drift\ntrigger")
     a.set_ylim(0, len(MACRO) + 1.2)
     a.set_yticks(range(0, len(MACRO) + 1))
-    a.set_title(f"Macro inputs with major drift, of {len(MACRO)} (KS p < {cfg.monitoring.ks_alpha}, last "
+    a.set_title(f"Macro inputs with major drift, of {len(MACRO)} (|z| > {cfg.monitoring.macro_z_major}, last "
                 f"{cfg.monitoring.macro_window_months} month-ends vs training)", loc="left", fontsize=10, color=INK)
 
     a = axes[2]
@@ -529,8 +529,10 @@ def print_report(res: MonitorResult, cfg: Config) -> None:
             "DQ warn": y["dq_status"].apply(lambda s: int((s == "warn").sum())),
             "DQ crit": y["dq_status"].apply(lambda s: int((s == "critical").sum())),
         })
+        tab[f"mean IC{w}"] = tab[f"mean IC{w}"].map(lambda v: f"{v:+.4f}" if pd.notna(v) else "")
+        tab["macro major (avg)"] = tab["macro major (avg)"].map(lambda v: f"{v:.1f}")
         print("\nBy year (counts are months):")
-        print(tab.to_string(float_format=lambda v: f"{v:+.4f}" if abs(v) < 1 else f"{v:.1f}"))
+        print(tab.to_string())
         n = len(h)
         print(f"\nTotals over {n} months: drift trigger {int(h['drift_trigger'].sum())}, IC trigger "
               f"{int(h['ic_trigger'].sum())}, any retrain signal {int(h['retrain_signal'].sum())}")

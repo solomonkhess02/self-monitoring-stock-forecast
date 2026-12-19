@@ -5,7 +5,7 @@
  "train_window": "2011-01-31..2017-11-30",
  "reference_months": 83,
  "feature_version": "15d9d007bfadf975ce8fca5b595bf01fe238b5202a649d6b291db930d78d0fcf",
- "config_hash": "11b2176a377545d4fd91880c998f3f6789fce34351964d061035a928ca2b86ab",
+ "config_hash": "76b01063b7f1cbbe83fd225e5fea4e83b43928474caf9287369a48a67f9261d8",
  "round_run_id": "ba14b741a6404177b0d5596787042293",
  "model_run_id": "f484e669bca440048ac2f0f1ef8ac1c1",
  "model_id": "m-882cd9f46cae4f4dafde4668d6d2bf16",
